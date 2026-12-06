@@ -87,3 +87,31 @@ h2 .times { font-size: 30px; margin-left: 8px; white-space: nowrap; }
 .ruler .flag { color: #ffd54f; font-weight: 700; transform: translateX(-50%); background: #000; padding: 0 3px; }
 .road .padrow { color: #ffd54f; }
 .pad .num.slot { font-size: 15px; }
+
+/* Akai MPK Mini pad map: 4 x 2 */
+.akai { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.apad { min-width: 0; position: relative; aspect-ratio: 1.25; background: #1a1a1a; border: 3px solid #555; border-radius: 8px;
+  padding: 6px 8px; display: flex; flex-direction: column; overflow: hidden; }
+.apad.on { border-color: #e0e0e0; background: #222; }
+.apad.off { opacity: .28; }
+.apad .pn { position: absolute; top: 4px; right: 7px; font-size: 14px; color: var(--dim); font-weight: 700; }
+.apad .ps { font-size: 19px; font-weight: 800; line-height: 1.1; margin-top: 2px; padding-right: 16px; }
+.apad .pb { font-size: 13px; color: var(--dim); margin-top: 3px; line-height: 1.15; }
+.apad .pnote { margin-top: auto; font-size: 13px; color: #888; }
+.apad.nav { border-color: var(--accent); }
+.apad.nav .ps { color: var(--accent); }
+.rigtop { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (orientation: landscape) {
+  .rigtop { grid-template-columns: 3fr 1.4fr; align-items: start; }
+  .rigtop .apad { aspect-ratio: auto; height: calc((100dvh - 44px - 70px) / 2); }
+  .bankb .apad { padding: 5px; } .bankb .apad .ps { font-size: 15px; padding-right: 0; }
+}
+
+/* Oxygen Pro 61 pad map: 8 x 2 */
+.oxy { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 6px 0 10px; }
+.opad { aspect-ratio: 1.15; border: 2px solid #444; border-radius: 5px; font-size: 11px; padding: 3px; overflow: hidden; line-height: 1.1; }
+.opad.on { border-color: #f48fb1; box-shadow: 0 0 8px #f48fb1; }
+.opad.on b { display: block; font-size: 14px; }
+.opad.off { opacity: .35; }
+.cols .apad .ps { font-size: 15px; } .cols .apad .pb { display: none; }
+.opad.on span { font-size: 12px; font-weight: 700; }

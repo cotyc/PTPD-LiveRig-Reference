@@ -292,7 +292,8 @@
           "pad": 1,
           "does": "Heart Organ to zero, Gritty + Dissonant Warbler to default level. Hit again to swap back",
           "start": "Heart Organ on (patch default)",
-          "when": "Bar 65 (export 490), on the first LH note. Back to Heart Organ at bar 251 (export 676) for the outro"
+          "when": "Bar 65 (export 490), on the first LH note. Back to Heart Organ at bar 251 (export 676) for the outro",
+          "short": "Swap"
         }
       ],
       "samples": [

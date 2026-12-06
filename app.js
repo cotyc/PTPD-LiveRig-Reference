@@ -83,6 +83,34 @@ function timeline(tl, at, opts = {}) {
 }
 const laneKey = tl => tl ? `<div class="lanekey">${tl.lanes.map(l => `<span><i style="background:${LANE_COLORS[l.lane]}"></i>${esc(l.label)}</span>`).join('')}</div>` : '';
 
+// ---------- controller pad maps (match the physical layouts) ----------
+// Akai MPK Mini: 2 rows x 4. Bank A notes 48-51 top row, 52-55 bottom row (Coty's pad 1-8 order).
+function akaiGrid(pads, lit) {
+  const cell = p => {
+    const on = !lit || lit.includes(p.note);
+    return `<div class="apad ${on ? 'on' : 'off'}"><div class="pn">${p.pad}</div><div class="ps">${esc(p.sample)}</div>
+      <div class="pb">${esc(p.behavior.split('.')[0])}</div><div class="pnote">${noteName(p.note)} · ${p.note}</div></div>`;
+  };
+  return `<div class="akai">${[...pads].sort((a, b) => a.note - b.note).map(cell).join('')}</div>`;
+}
+function akaiBankB(nav) {
+  const byNote = Object.fromEntries(nav.map(n => [n.note, n]));
+  const notes = [36, 37, 38, 39, 32, 33, 34, 35];  // top row, then bottom row
+  return `<div class="akai bankb">${notes.map(n => byNote[n]
+    ? `<div class="apad on nav"><div class="ps">${byNote[n].label.startsWith('Prev') ? '◀ Prev' : 'Next ▶'}</div><div class="pnote">${noteName(n)} · ${n}</div></div>`
+    : `<div class="apad off"></div>`).join('')}</div>`;
+}
+// Oxygen Pro 61: 2 rows x 8. Top-row pads switch Combinator buttons.
+function oxygenGrid(switches) {
+  const byPad = Object.fromEntries(switches.map(sw => [sw.pad, sw]));
+  let h = '<div class="oxy">';
+  for (let i = 1; i <= 16; i++) {
+    const sw = i <= 8 ? byPad[i] : null;
+    h += sw ? `<div class="opad on"><b>${i}</b><span>${esc(sw.short || 'Switch ' + i)}</span></div>` : `<div class="opad off"></div>`;
+  }
+  return h + '</div>';
+}
+
 // ---------- cards ----------
 const card = (html) => `<section class="card">${html}</section>`;
 
@@ -123,12 +151,12 @@ function patternCard(p, s) {
 function instrumentCard(s) {
   const ins = s.instruments.map(i => `<div class="pad"><div class="num slot" style="border-color:${LANE_COLORS[i.slot.toLowerCase()] || '#888'}">${esc(i.slot)}</div><div><b>${esc(i.name)}</b><div class="sub">${esc(i.detail)}</div></div></div>`).join('');
   const sw = s.padSwitches.map(p => `<div class="pad"><div class="num">${p.pad}</div><div><b>Oxygen pad ${p.pad}</b>: ${esc(p.does)}<div class="sub">Starts: ${conf(p.start)}<br>Flip: ${conf(p.when)}</div></div></div>`).join('');
-  return card(`<h2>Instruments</h2>${ins}<h3>Oxygen top pads</h3>${sw}`);
+  return card(`<div class="cols"><div><h2>Instruments</h2>${ins}</div><div><h3>Oxygen pads</h3>${oxygenGrid(s.padSwitches)}${sw}</div></div>`);
 }
 
-function samplesCard(s) {
+function samplesCard(s, rig) {
   const rows = s.samples.map(p => `<div class="pad"><div class="num">${p.pad}</div><div><b>${esc(p.sample)}</b> <small>${noteName(p.note)} · ${p.note}</small><div class="sub">${esc(p.behavior)}</div><div>${conf(p.when)}</div></div></div>`).join('');
-  return card(`<h2>Sample pads</h2><div class="kicker">Akai bank A · 00 - Transitions</div>${rows}`);
+  return card(`<div class="cols"><div><h2>Sample pads</h2><div class="kicker">Akai bank A · 00 - Transitions</div>${akaiGrid(rig.samplePads, s.samples.map(x => x.note))}</div><div>${rows}</div></div>`);
 }
 
 function effectsCard(s) {
@@ -141,12 +169,11 @@ function changeCard(s) {
 }
 
 function rigCard(rig) {
-  const nav = rig.navPads.map(p => `<div class="pad"><div class="num">${p.note}</div><div><b>${esc(p.label)}</b><div class="sub">${esc(p.where)} · ${noteName(p.note)}</div></div></div>`).join('');
-  const pads = rig.samplePads.map(p => `<div class="pad"><div class="num">${p.pad}</div><div><b>${esc(p.sample)}</b> <small>${noteName(p.note)} · ${p.note}</small><div class="sub">${esc(p.songs)}: ${esc(p.behavior)}</div></div></div>`).join('');
   return [
-    card(`<div class="cols"><div><div class="kicker">Rig</div><h2>Akai bank B</h2>${nav}<p class="hint">${esc(rig.noteNaming)}</p></div>
-      <div><h3>Carry a sample over</h3><ol class="steps">${rig.carryOver.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></div>`),
-    card(`<h2>Akai bank A samples</h2><div class="grid2">${pads}</div>`)
+    card(`<div class="rigtop"><div><div class="kicker">Akai bank A · samples</div>${akaiGrid(rig.samplePads)}</div>
+      <div><div class="kicker">Bank B · songs</div>${akaiBankB(rig.navPads)}</div></div>`),
+    card(`<div class="cols"><div><h2>Carry a sample over</h2><ol class="steps">${rig.carryOver.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+      <div><h3>Notes</h3><p>${esc(rig.noteNaming)}</p><p>Pad numbers here run top row then bottom row. The Akai prints them the other way round.</p></div></div>`)
   ].join('');
 }
 
@@ -161,13 +188,13 @@ function render(data) {
   data.songs.forEach((s, i) => {
     let cards = songCard(s, data.rig, total);
     if (s.status === 'built') {
-      cards += roadCard(s) + s.patterns.map(p => patternCard(p, s)).join('') + instrumentCard(s) + samplesCard(s) + effectsCard(s) + changeCard(s);
+      cards += roadCard(s) + s.patterns.map(p => patternCard(p, s)).join('') + instrumentCard(s) + samplesCard(s, data.rig) + effectsCard(s) + changeCard(s);
     }
     html += `<div class="song" data-i="${i + 1}">${cards}</div>`;
   });
   main.innerHTML = html;
   menu.innerHTML = state.songs.map((s, i) => i === 0
-    ? `<button data-go="0"><span>Rig setup</span></button>`
+    ? `<button data-go="0"><span>Pads</span></button>`
     : `<button data-go="${i}" class="${s.status === 'built' ? '' : 'off'}"><span>${s.set}. ${esc(s.name)}</span><span class="meta">${s.bpm} · ${esc(s.timeSig)}</span></button>`).join('');
   menu.onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return;
     main.children[+b.dataset.go].scrollIntoView(); menu.hidden = true; };
@@ -183,7 +210,7 @@ function updateTitle() {
   const row = main.children[i]; if (!row) return;
   const c = Math.round(row.scrollLeft / row.clientWidth) + 1;
   const s = state.songs[i];
-  document.getElementById('songName').textContent = i === 0 ? 'Rig setup' : `${s.set}. ${s.name}`;
+  document.getElementById('songName').textContent = i === 0 ? 'Pads' : `${s.set}. ${s.name}`;
   document.getElementById('cardPos').textContent = `${c}/${row.children.length}`;
 }
 
