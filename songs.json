@@ -93,7 +93,6 @@
       "arrive": "Opens the set.",
       "leave": "Into The Road. Carry-over sample? (to confirm)",
       "confirm": [
-        "Dialogue at bar 348 (export 773) lands after the outro figure ends in the export (bar ~319, export ~744). Does the outro run longer live?",
         "Anything carried over into The Road"
       ],
       "roadmap": [
@@ -291,7 +290,7 @@
         {
           "pad": 1,
           "does": "Heart Organ to zero, Gritty + Dissonant Warbler to default level. Hit again to swap back",
-          "start": "Heart Organ on (patch default)",
+          "start": "Heart Organ on (patch default). Pad 1 = Oxygen top-left pad",
           "when": "Bar 65 (export 490), on the first LH note. Back to Heart Organ at bar 251 (export 676) for the outro",
           "short": "Swap"
         }
