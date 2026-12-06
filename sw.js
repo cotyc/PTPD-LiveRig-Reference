@@ -1,6 +1,7 @@
-// Offline support. App files: cache first. songs.json: network first, so edits show up when online.
-const CACHE = 'rig-v1';
-const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'songs.json', 'manifest.webmanifest', 'icon.svg'];
+// Offline support. Network first for everything: online = always the latest push,
+// offline = the last copy saved on the phone.
+const CACHE = 'rig-v2';
+const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'songs.json', 'manifest.webmanifest', 'icon.svg', 'timelines/salome.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
@@ -13,12 +14,11 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  const url = new URL(e.request.url);
-  if (url.pathname.endsWith('songs.json')) {
-    e.respondWith(fetch(e.request).then(r => {
-      const copy = r.clone(); caches.open(CACHE).then(c => c.put('songs.json', copy)); return r;
-    }).catch(() => caches.match('songs.json')));
-    return;
-  }
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request)));
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    fetch(e.request, { cache: 'no-cache' }).then(r => {
+      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      return r;
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
+  );
 });

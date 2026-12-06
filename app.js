@@ -43,6 +43,44 @@ function keyboard(steps, chord) {
   return svg + '</svg>';
 }
 
+// ---------- song timeline (like Reason's track view) ----------
+const LANE_COLORS = { intro: '#f7941d', lh: '#a4c64a', rh: '#1fb8a2', pad: '#ffd54f' };
+function timeline(tl, at, opts = {}) {
+  if (!tl) return '';
+  const bpb = tl.beatsPerBar, bars = tl.bars, LH = opts.laneH || 26, RULER = 4, PX = 8;  // PX = svg units per bar
+  const lanes = tl.lanes, W = bars * PX, H = lanes.length * LH + RULER;
+  let svg = `<svg class="tl" style="height:${opts.h || 60}px" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">`;
+  svg += `<rect width="${W}" height="${H}" fill="#2b2f36"/>`;
+  lanes.forEach((ln, li) => {
+    const y0 = RULER + li * LH, col = LANE_COLORS[ln.lane] || '#999';
+    const ps = ln.notes.map(n => n[2]); const lo = Math.min(...ps), hi = Math.max(...ps), span = Math.max(hi - lo, 1);
+    // clip blocks: group notes with gaps under 2 bars
+    let blocks = [], cur = null;
+    ln.notes.forEach(([b, d]) => { const s0 = b / bpb, e0 = (b + d) / bpb;
+      if (cur && s0 - cur[1] < 2) cur[1] = Math.max(cur[1], e0); else { cur = [s0, e0]; blocks.push(cur); } });
+    blocks.forEach(([a, e]) => svg += `<rect x="${a*PX}" y="${y0+1}" width="${Math.max((e-a)*PX,2)}" height="${LH-2}" fill="${col}"/>`);
+    ln.notes.forEach(([b, d, n]) => {
+      const y = y0 + 3 + (1 - (n - lo) / span) * (LH - 8);
+      svg += `<rect x="${b/bpb*PX}" y="${y}" width="${Math.max(d/bpb*PX, 1.5)}" height="2.5" fill="rgba(0,0,0,.6)"/>`;
+    });
+  });
+  for (let b = 0; b <= bars; b += 16) {
+    svg += `<line x1="${b*PX}" x2="${b*PX}" y1="0" y2="${H}" stroke="rgba(255,255,255,.15)" stroke-width="1"/>`;
+  }
+  if (at && at.length) {  // dim everything outside this pattern's bars
+    const sorted = [...at].sort((a, b) => a[0] - b[0]); let x = 0;
+    sorted.forEach(([a, e]) => { const ax = (a - 1) * PX;
+      if (ax > x) svg += `<rect x="${x}" y="${RULER}" width="${ax - x}" height="${H-RULER}" fill="rgba(0,0,0,.62)"/>`;
+      x = Math.max(x, (e - 1) * PX); });
+    if (x < W) svg += `<rect x="${x}" y="${RULER}" width="${W - x}" height="${H-RULER}" fill="rgba(0,0,0,.62)"/>`;
+    sorted.forEach(([a, e]) => svg += `<rect x="${(a-1)*PX}" y="${RULER}" width="${(e-a)*PX}" height="${H-RULER}" fill="none" stroke="#fff" stroke-width="1.5"/>`);
+  }
+  let ruler = '';
+  for (let b = 0; b < bars - 8; b += 32) ruler += `<span style="left:${b / bars * 100}%">${b + 1}</span>`;
+  return `<div class="tlwrap">${svg}</svg><div class="ruler">${ruler}</div></div>`;
+}
+const laneKey = tl => tl ? `<div class="lanekey">${tl.lanes.map(l => `<span><i style="background:${LANE_COLORS[l.lane]}"></i>${esc(l.label)}</span>`).join('')}</div>` : '';
+
 // ---------- cards ----------
 const card = (html) => `<section class="card">${html}</section>`;
 
@@ -54,27 +92,30 @@ function songCard(s, rig, total) {
     <div class="stat"><div class="lbl">Time</div><div class="big">${esc(s.timeSig)}</div></div>
   </div>`;
   if (!built) return card(h + `<p class="empty">Not built yet. Old number: ${esc(s.oldNumber)}.</p>`);
-  h += `<h3>Arrive</h3><p>${conf(s.arrive)}</p><h3>Leave</h3><p>${conf(s.leave)}</p>`;
-  if (s.confirm?.length) h += `<div class="tbc"><b>To confirm</b><ul>${s.confirm.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>`;
-  if (s.set === 1) h += `<h3>Pre-show</h3><ol>${rig.preShow.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
-  return card(h + `<p class="hint">Swipe left for cards · up/down for songs</p>`);
+
+  let r = `<h3>Arrive</h3><p>${conf(s.arrive)}</p><h3>Leave</h3><p>${conf(s.leave)}</p>`;
+  if (s.confirm?.length) r += `<div class="tbc"><b>To confirm</b><ul>${s.confirm.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>`;
+  return card(`<div class="cols"><div>${h}<p class="hint">Swipe left for cards · up/down for songs</p></div><div>${r}</div></div>`);
 }
 
 function roadCard(s) {
   const rows = s.roadmap.map(r => `<tr><td>${esc(r.bars)}</td><td>${r.lh ? `<div class="lh">LH ${esc(r.lh)}</div>` : ''}${r.rh ? `<div class="rh">RH ${esc(r.rh)}</div>` : ''}${r.pad ? `<div class="confirm">PAD ${esc(r.pad)}</div>` : ''}</td></tr>`).join('');
-  return card(`<h2>Road map</h2><div class="kicker">${esc(s.barNote)}</div><table class="road"><tr><td>Bars</td><td>Play</td></tr>${rows}</table>`);
+  return card(`<h2>Road map</h2><div class="kicker">${esc(s.barNote)}</div>
+    ${timeline(s.tl, null, { laneH: 34, h: 104 })}${laneKey(s.tl)}
+    <table class="road"><tr><td>Bars</td><td>Play</td></tr>${rows}</table>`);
 }
 
-function patternCard(p) {
+function patternCard(p, s) {
   const steps = p.notes.map(x => typeof x === 'number' ? { n: x, x: 1 } : x);
   const chips = steps.map((st, i) => `<span class="chip">${p.chord ? '' : `<b>${i+1}</b>`}${noteName(st.n)} <small>${st.n}</small>${st.x > 1 ? ` ×${st.x}` : ''}</span>`).join('');
-  return card(`<div class="kicker"><span class="tag ${p.hand}">${p.hand}</span> ${conf(p.instrument)}</div>
-    <h2>${esc(p.name)}</h2>
-    <div class="times">× ${p.times}</div>
-    ${keyboard(steps, p.chord)}
-    <div class="seq">${chips}</div>
-    <h3>Rhythm</h3><p>${esc(p.rhythm)}</p>
-    <h3>Where</h3><p>${esc(p.where)}</p>`);
+  return card(`${timeline(s.tl, p.at)}
+    <div class="cols pat">
+      <div>${keyboard(steps, p.chord)}<div class="seq">${chips}</div></div>
+      <div><div class="kicker"><span class="tag ${p.hand}">${p.hand}</span> ${conf(p.instrument)}</div>
+        <h2>${esc(p.name)} <span class="times">× ${p.times}</span></h2>
+        <h3>Rhythm</h3><p>${esc(p.rhythm)}</p>
+        <h3>Where</h3><p>${esc(p.where)}</p></div>
+    </div>`);
 }
 
 function instrumentCard(s) {
@@ -101,9 +142,9 @@ function rigCard(rig) {
   const nav = rig.navPads.map(p => `<div class="pad"><div class="num">${p.note}</div><div><b>${esc(p.label)}</b><div class="sub">${esc(p.where)} · ${noteName(p.note)}</div></div></div>`).join('');
   const pads = rig.samplePads.map(p => `<div class="pad"><div class="num">${p.pad}</div><div><b>${esc(p.sample)}</b> <small>${noteName(p.note)} · ${p.note}</small><div class="sub">${esc(p.songs)}: ${esc(p.behavior)}</div></div></div>`).join('');
   return [
-    card(`<div class="kicker">Rig</div><h2>Pre-show check</h2><ol class="steps">${rig.preShow.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="hint">${esc(rig.noteNaming)}</p>`),
-    card(`<h2>Akai bank B</h2>${nav}<h3>Carry a sample over</h3><ol class="steps">${rig.carryOver.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`),
-    card(`<h2>Akai bank A samples</h2>${pads}`)
+    card(`<div class="cols"><div><div class="kicker">Rig</div><h2>Akai bank B</h2>${nav}<p class="hint">${esc(rig.noteNaming)}</p></div>
+      <div><h3>Carry a sample over</h3><ol class="steps">${rig.carryOver.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></div>`),
+    card(`<h2>Akai bank A samples</h2><div class="grid2">${pads}</div>`)
   ].join('');
 }
 
@@ -118,7 +159,7 @@ function render(data) {
   data.songs.forEach((s, i) => {
     let cards = songCard(s, data.rig, total);
     if (s.status === 'built') {
-      cards += roadCard(s) + s.patterns.map(patternCard).join('') + instrumentCard(s) + samplesCard(s) + effectsCard(s) + changeCard(s);
+      cards += roadCard(s) + s.patterns.map(p => patternCard(p, s)).join('') + instrumentCard(s) + samplesCard(s) + effectsCard(s) + changeCard(s);
     }
     html += `<div class="song" data-i="${i + 1}">${cards}</div>`;
   });
@@ -145,7 +186,11 @@ function updateTitle() {
 }
 
 fetch('songs.json', { cache: 'no-cache' })
-  .then(r => r.json()).then(render)
+  .then(r => r.json())
+  .then(data => Promise.all(data.songs.filter(x => x.status === 'built').map(x =>
+      fetch(`timelines/${x.id}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(tl => { x.tl = tl; }).catch(() => {})
+    )).then(() => data))
+  .then(render)
   .catch(err => { document.getElementById('songName').textContent = 'Could not load songs.json'; console.error(err); });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

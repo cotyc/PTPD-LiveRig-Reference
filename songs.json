@@ -2,26 +2,75 @@
   "updated": "2026-12-06",
   "rig": {
     "noteNaming": "Reason naming: middle C (MIDI 60) = C3. MIDI-OX shows notes one octave higher.",
-    "preShow": [
-      "Oxygen Pro: press Preset, confirm Preset 1",
-      "Akai MPK Mini on bank A",
-      "Akai locked to 00 - Transitions",
-      "Select 01 - Salome in Reason",
-      "Project tempo 140 BPM"
-    ],
     "navPads": [
-      { "label": "Previous song", "where": "Akai bank B, top-right pad", "note": 39 },
-      { "label": "Next song", "where": "Akai bank B, bottom-right pad", "note": 35 }
+      {
+        "label": "Previous song",
+        "where": "Akai bank B, top-right pad",
+        "note": 39
+      },
+      {
+        "label": "Next song",
+        "where": "Akai bank B, bottom-right pad",
+        "note": 35
+      }
     ],
     "samplePads": [
-      { "pad": 1, "note": 48, "sample": "Dialogue", "songs": "Salome", "behavior": "Hold. Very short release: stutter, then hold" },
-      { "pad": 2, "note": 49, "sample": "Outro", "songs": "The Road", "behavior": "Loops. Extra long release" },
-      { "pad": 3, "note": 50, "sample": "Drone", "songs": "Your Gift, Moment", "behavior": "One-shot. Extra long release" },
-      { "pad": 4, "note": 51, "sample": "Ocean waves", "songs": "Moment, The Adelaide", "behavior": "Loops while held. 3 s release" },
-      { "pad": 5, "note": 52, "sample": "Sonar ping", "songs": "The Adelaide", "behavior": "One-shot. Medium release" },
-      { "pad": 6, "note": 53, "sample": "Outro", "songs": "The Adelaide", "behavior": "One-shot. Very long release" },
-      { "pad": 7, "note": 54, "sample": "Dialogue", "songs": "The Adelaide", "behavior": "One-shot. Extra long release. 1:52 long: hold the pad for the first minute" },
-      { "pad": 8, "note": 55, "sample": "808", "songs": "The Road, Mothers, The Adelaide", "behavior": "One-shot. Long release" }
+      {
+        "pad": 1,
+        "note": 48,
+        "sample": "Dialogue",
+        "songs": "Salome",
+        "behavior": "Hold. Very short release: stutter, then hold"
+      },
+      {
+        "pad": 2,
+        "note": 49,
+        "sample": "Outro",
+        "songs": "The Road",
+        "behavior": "Loops. Extra long release"
+      },
+      {
+        "pad": 3,
+        "note": 50,
+        "sample": "Drone",
+        "songs": "Your Gift, Moment",
+        "behavior": "One-shot. Extra long release"
+      },
+      {
+        "pad": 4,
+        "note": 51,
+        "sample": "Ocean waves",
+        "songs": "Moment, The Adelaide",
+        "behavior": "Loops while held. 3 s release"
+      },
+      {
+        "pad": 5,
+        "note": 52,
+        "sample": "Sonar ping",
+        "songs": "The Adelaide",
+        "behavior": "One-shot. Medium release"
+      },
+      {
+        "pad": 6,
+        "note": 53,
+        "sample": "Outro",
+        "songs": "The Adelaide",
+        "behavior": "One-shot. Very long release"
+      },
+      {
+        "pad": 7,
+        "note": 54,
+        "sample": "Dialogue",
+        "songs": "The Adelaide",
+        "behavior": "One-shot. Extra long release. 1:52 long: hold the pad for the first minute"
+      },
+      {
+        "pad": 8,
+        "note": 55,
+        "sample": "808",
+        "songs": "The Road, Mothers, The Adelaide",
+        "behavior": "One-shot. Long release"
+      }
     ],
     "carryOver": [
       "Hit the sample pad (bank A)",
@@ -41,7 +90,7 @@
       "timeSig": "3/4",
       "status": "built",
       "barNote": "Bars count from the first intro note, in 3/4.",
-      "arrive": "Opens the set. Run the pre-show check first.",
+      "arrive": "Opens the set.",
       "leave": "Into The Road. Carry-over sample? (to confirm)",
       "confirm": [
         "Which instrument plays the intro/outro figure and the RH parts",
@@ -49,85 +98,206 @@
         "When you hit the Dialogue sample now"
       ],
       "roadmap": [
-        { "bars": "1-64", "lh": "rest", "rh": "Intro figure x8" },
-        { "bars": "65-80", "lh": "A x2", "rh": "" },
-        { "bars": "81-84", "lh": "Pickup C2", "rh": "" },
-        { "bars": "85-132", "lh": "B x6", "rh": "Phrase bar 101, 109-112" },
-        { "bars": "133-155", "lh": "C x4", "rh": "" },
-        { "bars": "156-187", "lh": "C x6", "rh": "Stabs 157-164" },
-        { "bars": "188-205", "lh": "C x4", "rh": "Stabs 189-196" },
-        { "bars": "206-237", "lh": "D x4, end C2 C2", "rh": "" },
-        { "bars": "239-251", "lh": "E x4, hold C1", "rh": "" },
-        { "bars": "251-314", "lh": "rest", "rh": "Outro figure x8" },
-        { "bars": "298+", "lh": "", "rh": "", "pad": "Dialogue sample (old timing, to confirm)" }
+        {
+          "bars": "1-64",
+          "lh": "rest",
+          "rh": "Intro figure x8"
+        },
+        {
+          "bars": "65-80",
+          "lh": "A x2",
+          "rh": ""
+        },
+        {
+          "bars": "81-84",
+          "lh": "Pickup C2",
+          "rh": ""
+        },
+        {
+          "bars": "85-132",
+          "lh": "B x6",
+          "rh": "Phrase bar 101, 109-112"
+        },
+        {
+          "bars": "133-155",
+          "lh": "C x4",
+          "rh": ""
+        },
+        {
+          "bars": "156-187",
+          "lh": "C x6",
+          "rh": "Stabs 157-164"
+        },
+        {
+          "bars": "188-205",
+          "lh": "C x4",
+          "rh": "Stabs 189-196"
+        },
+        {
+          "bars": "206-237",
+          "lh": "D x4, end C2 C2",
+          "rh": ""
+        },
+        {
+          "bars": "239-251",
+          "lh": "E x4, hold C1",
+          "rh": ""
+        },
+        {
+          "bars": "251-314",
+          "lh": "rest",
+          "rh": "Outro figure x8"
+        },
+        {
+          "bars": "298+",
+          "lh": "",
+          "rh": "",
+          "pad": "Dialogue sample (old timing, to confirm)"
+        }
       ],
       "patterns": [
         {
-          "id": "rh-intro", "hand": "RH", "name": "Intro / outro figure",
+          "id": "rh-intro",
+          "hand": "RH",
+          "name": "Intro / outro figure",
           "notes": [60, 62, 63, 67],
           "rhythm": "Long tones, 8 bars per pass: C3 held about 4 bars, D3 2 bars, D#3 1 bar, G3 1 bar.",
-          "times": 8, "where": "Intro bars 1-64. Outro: one C3 at bar 251, then the figure from bar 263.",
-          "instrument": "to confirm", "confirm": true
+          "times": 8,
+          "where": "Intro bars 1-64. Outro: one C3 at bar 251, then the figure from bar 263.",
+          "instrument": "to confirm",
+          "confirm": true,
+          "at": [[1, 65], [251, 252], [263, 319]]
         },
         {
-          "id": "lh-a", "hand": "LH", "name": "A: intro vamp",
+          "id": "lh-a",
+          "hand": "LH",
+          "name": "A: intro vamp",
           "notes": [48, 48, 48, 48, 46, 46, 39, 41],
           "rhythm": "8 bars per pass.",
-          "times": 2, "where": "Bars 65-80. Then one pickup C2 at bar 81.",
-          "instrument": "Warbler"
+          "times": 2,
+          "where": "Bars 65-80. Then one pickup C2 at bar 81.",
+          "instrument": "Warbler",
+          "at": [[65, 81]]
         },
         {
-          "id": "lh-b", "hand": "LH", "name": "B: turn figure",
+          "id": "lh-b",
+          "hand": "LH",
+          "name": "B: turn figure",
           "notes": [50, 51, 53, 48],
           "rhythm": "One figure per phrase.",
-          "times": 6, "where": "Bars 85-132. Passes at bars 98 and 106 play G2 (55) in place of F2.",
-          "instrument": "Warbler"
+          "times": 6,
+          "where": "Bars 85-132. Passes at bars 98 and 106 play G2 (55) in place of F2.",
+          "instrument": "Warbler",
+          "at": [[85, 93], [93, 98], [98, 106], [106, 114], [117, 125], [125, 133]]
         },
         {
-          "id": "rh-phrase", "hand": "RH", "name": "RH phrase",
+          "id": "rh-phrase",
+          "hand": "RH",
+          "name": "RH phrase",
           "notes": [67, 63, 62, 60],
           "rhythm": "Bar 101: falling G3 D#3 D3 C3. Bars 109-112: G3 D#3, then G3 D#3 D3 C3 D3 D#3.",
-          "times": 2, "where": "Over LH B, bars 101 and 109-112.",
-          "instrument": "to confirm", "confirm": true
+          "times": 2,
+          "where": "Over LH B, bars 101 and 109-112.",
+          "instrument": "to confirm",
+          "confirm": true,
+          "at": [[101, 104], [109, 113]]
         },
         {
-          "id": "lh-c", "hand": "LH", "name": "C: verse roll + fill",
-          "notes": [{ "n": 36, "x": 24 }, 48, 43, 39, 36, 39, 41],
+          "id": "lh-c",
+          "hand": "LH",
+          "name": "C: verse roll + fill",
+          "notes": [
+            {
+              "n": 36,
+              "x": 24
+            },
+            48,
+            43,
+            39,
+            36,
+            39,
+            41
+          ],
           "rhythm": "Hammer C1 for about 3 bars, then the 6-note fill. 4 bars per pass.",
-          "times": 14, "where": "Three blocks: bars 133-155 (x4), 156-187 (x6), 188-205 (x4).",
-          "instrument": "Warbler"
+          "times": 14,
+          "where": "Three blocks: bars 133-155 (x4), 156-187 (x6), 188-205 (x4).",
+          "instrument": "Warbler",
+          "at": [[133, 137], [137, 141], [141, 145], [145, 149], [157, 161], [161, 165], [165, 169], [169, 173], [173, 177], [177, 181], [189, 193], [193, 197], [197, 201], [201, 205]]
         },
         {
-          "id": "rh-stabs", "hand": "RH", "name": "RH chord stabs",
-          "notes": [60, 62, 63, 67], "chord": true,
+          "id": "rh-stabs",
+          "hand": "RH",
+          "name": "RH chord stabs",
+          "notes": [60, 62, 63, 67],
+          "chord": true,
           "rhythm": "Chord C3+D3+D#3+G3. Bar 1: hit on 1. Bar 3: 1 & 2 3. Bar 4: 1. Twice per block.",
-          "times": 2, "where": "Over LH C, bars 157-164 and 189-196.",
-          "instrument": "to confirm", "confirm": true
+          "times": 2,
+          "where": "Over LH C, bars 157-164 and 189-196.",
+          "instrument": "to confirm",
+          "confirm": true,
+          "at": [[157, 165], [189, 197]]
         },
         {
-          "id": "lh-d", "hand": "LH", "name": "D: circling cadence",
+          "id": "lh-d",
+          "hand": "LH",
+          "name": "D: circling cadence",
           "notes": [53, 51, 55, 53, 53, 51, 46, 48],
           "rhythm": "8 bars per pass. First pass skips the opening F2.",
-          "times": 4, "where": "Bars 206-237. Ends on C2, C2.",
-          "instrument": "Warbler"
+          "times": 4,
+          "where": "Bars 206-237. Ends on C2, C2.",
+          "instrument": "Warbler",
+          "at": [[206, 214], [214, 222], [222, 230], [230, 238]]
         },
         {
-          "id": "lh-e", "hand": "LH", "name": "E: outro roll",
-          "notes": [41, { "n": 36, "x": 19 }, 39, 34],
+          "id": "lh-e",
+          "hand": "LH",
+          "name": "E: outro roll",
+          "notes": [
+            41,
+            {
+              "n": 36,
+              "x": 19
+            },
+            39,
+            34
+          ],
           "rhythm": "Fast roll on C1 between the turnaround notes.",
-          "times": 4, "where": "Bars 239-251. Taper to one held C1.",
-          "instrument": "Warbler"
+          "times": 4,
+          "where": "Bars 239-251. Taper to one held C1.",
+          "instrument": "Warbler",
+          "at": [[239, 252]]
         }
       ],
       "instruments": [
-        { "slot": "LH", "name": "Warbler", "detail": "Processed Pianos 'Gritty Warbler' through a high-gain Softube amp" },
-        { "slot": "RH", "name": "Dissonance", "detail": "" }
+        {
+          "slot": "LH",
+          "name": "Warbler",
+          "detail": "Processed Pianos 'Gritty Warbler' through a high-gain Softube amp"
+        },
+        {
+          "slot": "RH",
+          "name": "Dissonance",
+          "detail": ""
+        }
       ],
       "padSwitches": [
-        { "pad": 1, "does": "Toggles Warbler / Dissonance", "start": "to confirm", "when": "to confirm", "confirm": true }
+        {
+          "pad": 1,
+          "does": "Toggles Warbler / Dissonance",
+          "start": "to confirm",
+          "when": "to confirm",
+          "confirm": true
+        }
       ],
       "samples": [
-        { "pad": 1, "note": 48, "sample": "Dialogue", "behavior": "Hold. Stutter, then hold", "when": "Old recording: 6 hits from bar 298 (to confirm)", "confirm": true }
+        {
+          "pad": 1,
+          "note": 48,
+          "sample": "Dialogue",
+          "behavior": "Hold. Stutter, then hold",
+          "when": "Old recording: 6 hits from bar 298 (to confirm)",
+          "confirm": true
+        }
       ],
       "effects": [
         "Tempo unsync done: Warbler LFO 1 2.33 Hz, LFO 2 4.67 Hz",
@@ -145,11 +315,65 @@
         ]
       }
     },
-    { "id": "the-road", "set": 2, "combinator": "02 - The Road", "name": "The Road", "oldNumber": "5", "bpm": 155, "timeSig": "4/4", "status": "not built" },
-    { "id": "mothers", "set": 3, "combinator": "03 - Mothers", "name": "Mothers", "oldNumber": "4", "bpm": 150, "timeSig": "4/4", "status": "not built" },
-    { "id": "your-gift", "set": 4, "combinator": "04 - Your Gift", "name": "Your Gift", "oldNumber": "1", "bpm": 132, "timeSig": "4/4", "status": "not built" },
-    { "id": "moment", "set": 5, "combinator": "05 - Moment", "name": "Moment", "oldNumber": "5.2", "bpm": 115, "timeSig": "4/4", "status": "not built" },
-    { "id": "the-adelaide", "set": 6, "combinator": "06 - The Adelaide", "name": "The Adelaide", "oldNumber": "2", "bpm": 116, "timeSig": "4/4", "status": "not built" },
-    { "id": "untitled", "set": 7, "combinator": "07 - Untitled", "name": "Untitled", "oldNumber": "6", "bpm": 115, "timeSig": "3/4", "status": "not built" }
+    {
+      "id": "the-road",
+      "set": 2,
+      "combinator": "02 - The Road",
+      "name": "The Road",
+      "oldNumber": "5",
+      "bpm": 155,
+      "timeSig": "4/4",
+      "status": "not built"
+    },
+    {
+      "id": "mothers",
+      "set": 3,
+      "combinator": "03 - Mothers",
+      "name": "Mothers",
+      "oldNumber": "4",
+      "bpm": 150,
+      "timeSig": "4/4",
+      "status": "not built"
+    },
+    {
+      "id": "your-gift",
+      "set": 4,
+      "combinator": "04 - Your Gift",
+      "name": "Your Gift",
+      "oldNumber": "1",
+      "bpm": 132,
+      "timeSig": "4/4",
+      "status": "not built"
+    },
+    {
+      "id": "moment",
+      "set": 5,
+      "combinator": "05 - Moment",
+      "name": "Moment",
+      "oldNumber": "5.2",
+      "bpm": 115,
+      "timeSig": "4/4",
+      "status": "not built"
+    },
+    {
+      "id": "the-adelaide",
+      "set": 6,
+      "combinator": "06 - The Adelaide",
+      "name": "The Adelaide",
+      "oldNumber": "2",
+      "bpm": 116,
+      "timeSig": "4/4",
+      "status": "not built"
+    },
+    {
+      "id": "untitled",
+      "set": 7,
+      "combinator": "07 - Untitled",
+      "name": "Untitled",
+      "oldNumber": "6",
+      "bpm": 115,
+      "timeSig": "3/4",
+      "status": "not built"
+    }
   ]
 }
