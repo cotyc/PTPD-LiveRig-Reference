@@ -84,3 +84,6 @@ h2 .times { font-size: 30px; margin-left: 8px; white-space: nowrap; }
   ol.steps li { font-size: 20px; margin: 8px 0; }
   .chip { font-size: 16px; padding: 3px 7px; }
 }
+.ruler .flag { color: #ffd54f; font-weight: 700; transform: translateX(-50%); background: #000; padding: 0 3px; }
+.road .padrow { color: #ffd54f; }
+.pad .num.slot { font-size: 15px; }

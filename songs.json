@@ -89,19 +89,22 @@
       "bpm": 140,
       "timeSig": "3/4",
       "status": "built",
-      "barNote": "Bars count from the first intro note, in 3/4.",
+      "barNote": "Bars count from Salome's first note, in 3/4. Export bar = song bar + 425.",
       "arrive": "Opens the set.",
       "leave": "Into The Road. Carry-over sample? (to confirm)",
       "confirm": [
-        "Which instrument plays the intro/outro figure and the RH parts",
-        "What Oxygen pad 1 swaps, and when you flip it",
-        "When you hit the Dialogue sample now"
+        "Dialogue at bar 348 (export 773) lands after the outro figure ends in the export (bar ~319, export ~744). Does the outro run longer live?",
+        "Anything carried over into The Road"
       ],
       "roadmap": [
         {
           "bars": "1-64",
           "lh": "rest",
-          "rh": "Intro figure x8"
+          "rh": "Heart Organ intro x8"
+        },
+        {
+          "bars": "65",
+          "pad": "Oxygen pad 1: Heart Organ off, Warblers on (first LH note)"
         },
         {
           "bars": "65-80",
@@ -144,29 +147,30 @@
           "rh": ""
         },
         {
-          "bars": "251-314",
-          "lh": "rest",
-          "rh": "Outro figure x8"
+          "bars": "251",
+          "pad": "Oxygen pad 1: back to Heart Organ"
         },
         {
-          "bars": "298+",
-          "lh": "",
-          "rh": "",
-          "pad": "Dialogue sample (old timing, to confirm)"
+          "bars": "251-319",
+          "lh": "rest",
+          "rh": "Heart Organ outro"
+        },
+        {
+          "bars": "348",
+          "pad": "Akai pad 1: Dialogue (export bar 773)"
         }
       ],
       "patterns": [
         {
           "id": "rh-intro",
           "hand": "RH",
-          "name": "Intro / outro figure",
+          "name": "Heart Organ intro / outro",
           "notes": [60, 62, 63, 67],
           "rhythm": "Long tones, 8 bars per pass: C3 held about 4 bars, D3 2 bars, D#3 1 bar, G3 1 bar.",
           "times": 8,
           "where": "Intro bars 1-64. Outro: one C3 at bar 251, then the figure from bar 263.",
-          "instrument": "to confirm",
-          "confirm": true,
-          "at": [[1, 65], [251, 252], [263, 319]]
+          "instrument": "Heart Organ",
+          "at": [[1, 65], [251, 320]]
         },
         {
           "id": "lh-a",
@@ -176,7 +180,7 @@
           "rhythm": "8 bars per pass.",
           "times": 2,
           "where": "Bars 65-80. Then one pickup C2 at bar 81.",
-          "instrument": "Warbler",
+          "instrument": "Gritty Warbler",
           "at": [[65, 81]]
         },
         {
@@ -187,7 +191,7 @@
           "rhythm": "One figure per phrase.",
           "times": 6,
           "where": "Bars 85-132. Passes at bars 98 and 106 play G2 (55) in place of F2.",
-          "instrument": "Warbler",
+          "instrument": "Gritty Warbler",
           "at": [[85, 93], [93, 98], [98, 106], [106, 114], [117, 125], [125, 133]]
         },
         {
@@ -198,8 +202,7 @@
           "rhythm": "Bar 101: falling G3 D#3 D3 C3. Bars 109-112: G3 D#3, then G3 D#3 D3 C3 D3 D#3.",
           "times": 2,
           "where": "Over LH B, bars 101 and 109-112.",
-          "instrument": "to confirm",
-          "confirm": true,
+          "instrument": "Dissonant Warbler",
           "at": [[101, 104], [109, 113]]
         },
         {
@@ -221,7 +224,7 @@
           "rhythm": "Hammer C1 for about 3 bars, then the 6-note fill. 4 bars per pass.",
           "times": 14,
           "where": "Three blocks: bars 133-155 (x4), 156-187 (x6), 188-205 (x4).",
-          "instrument": "Warbler",
+          "instrument": "Gritty Warbler",
           "at": [[133, 137], [137, 141], [141, 145], [145, 149], [157, 161], [161, 165], [165, 169], [169, 173], [173, 177], [177, 181], [189, 193], [193, 197], [197, 201], [201, 205]]
         },
         {
@@ -233,8 +236,7 @@
           "rhythm": "Chord C3+D3+D#3+G3. Bar 1: hit on 1. Bar 3: 1 & 2 3. Bar 4: 1. Twice per block.",
           "times": 2,
           "where": "Over LH C, bars 157-164 and 189-196.",
-          "instrument": "to confirm",
-          "confirm": true,
+          "instrument": "Dissonant Warbler",
           "at": [[157, 165], [189, 197]]
         },
         {
@@ -245,7 +247,7 @@
           "rhythm": "8 bars per pass. First pass skips the opening F2.",
           "times": 4,
           "where": "Bars 206-237. Ends on C2, C2.",
-          "instrument": "Warbler",
+          "instrument": "Gritty Warbler",
           "at": [[206, 214], [214, 222], [222, 230], [230, 238]]
         },
         {
@@ -264,29 +266,33 @@
           "rhythm": "Fast roll on C1 between the turnaround notes.",
           "times": 4,
           "where": "Bars 239-251. Taper to one held C1.",
-          "instrument": "Warbler",
+          "instrument": "Gritty Warbler",
           "at": [[239, 252]]
         }
       ],
       "instruments": [
         {
+          "slot": "Intro",
+          "name": "Heart Organ",
+          "detail": "Patch default. Plays the intro and outro on C3-G3"
+        },
+        {
           "slot": "LH",
-          "name": "Warbler",
+          "name": "Gritty Warbler",
           "detail": "Processed Pianos 'Gritty Warbler' through a high-gain Softube amp"
         },
         {
           "slot": "RH",
-          "name": "Dissonance",
-          "detail": ""
+          "name": "Dissonant Warbler",
+          "detail": "RH phrase and chord stabs"
         }
       ],
       "padSwitches": [
         {
           "pad": 1,
-          "does": "Toggles Warbler / Dissonance",
-          "start": "to confirm",
-          "when": "to confirm",
-          "confirm": true
+          "does": "Heart Organ to zero, Gritty + Dissonant Warbler to default level. Hit again to swap back",
+          "start": "Heart Organ on (patch default)",
+          "when": "Bar 65 (export 490), on the first LH note. Back to Heart Organ at bar 251 (export 676) for the outro"
         }
       ],
       "samples": [
@@ -295,13 +301,12 @@
           "note": 48,
           "sample": "Dialogue",
           "behavior": "Hold. Stutter, then hold",
-          "when": "Old recording: 6 hits from bar 298 (to confirm)",
-          "confirm": true
+          "when": "Bar 348 (export 773), halfway through the outro"
         }
       ],
       "effects": [
-        "Tempo unsync done: Warbler LFO 1 2.33 Hz, LFO 2 4.67 Hz",
-        "Tempo unsync done: Dissonance LFO 1 2.33 Hz, LFO 2 4.67 Hz"
+        "Tempo unsync done: Gritty Warbler LFO 1 2.33 Hz, LFO 2 4.67 Hz",
+        "Tempo unsync done: Dissonant Warbler LFO 1 2.33 Hz, LFO 2 4.67 Hz"
       ],
       "change": {
         "next": "The Road",
@@ -313,7 +318,22 @@
           "Flip Akai back to bank A",
           "Check Reason shows 02 - The Road"
         ]
-      }
+      },
+      "exportOffset": 425,
+      "events": [
+        {
+          "bar": 65,
+          "label": "Pad 1"
+        },
+        {
+          "bar": 251,
+          "label": "Pad 1"
+        },
+        {
+          "bar": 348,
+          "label": "Dialogue"
+        }
+      ]
     },
     {
       "id": "the-road",

@@ -47,7 +47,7 @@ function keyboard(steps, chord) {
 const LANE_COLORS = { intro: '#f7941d', lh: '#a4c64a', rh: '#1fb8a2', pad: '#ffd54f' };
 function timeline(tl, at, opts = {}) {
   if (!tl) return '';
-  const bpb = tl.beatsPerBar, bars = tl.bars, LH = opts.laneH || 26, RULER = 4, PX = 8;  // PX = svg units per bar
+  const bpb = tl.beatsPerBar, ev = opts.events || [], bars = Math.max(tl.bars, ...ev.map(e => e.bar + 6)), LH = opts.laneH || 26, RULER = 4, PX = 8;  // PX = svg units per bar
   const lanes = tl.lanes, W = bars * PX, H = lanes.length * LH + RULER;
   let svg = `<svg class="tl" style="height:${opts.h || 60}px" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">`;
   svg += `<rect width="${W}" height="${H}" fill="#2b2f36"/>`;
@@ -75,9 +75,11 @@ function timeline(tl, at, opts = {}) {
     if (x < W) svg += `<rect x="${x}" y="${RULER}" width="${W - x}" height="${H-RULER}" fill="rgba(0,0,0,.62)"/>`;
     sorted.forEach(([a, e]) => svg += `<rect x="${(a-1)*PX}" y="${RULER}" width="${(e-a)*PX}" height="${H-RULER}" fill="none" stroke="#fff" stroke-width="1.5"/>`);
   }
+  ev.forEach(e => svg += `<rect x="${(e.bar-1)*PX - 1}" y="0" width="3" height="${H}" fill="#ffd54f"/>`);
   let ruler = '';
-  for (let b = 0; b < bars - 8; b += 32) ruler += `<span style="left:${b / bars * 100}%">${b + 1}</span>`;
-  return `<div class="tlwrap">${svg}</svg><div class="ruler">${ruler}</div></div>`;
+  for (let b = 0; b < bars - 8; b += 32) if (!ev.some(e => Math.abs(e.bar - 1 - b) < 12)) ruler += `<span style="left:${b / bars * 100}%">${b + 1}</span>`;
+  const flags = ev.map(e => `<span class="flag" style="left:${(e.bar-1) / bars * 100}%">${esc(e.label)}</span>`).join('');
+  return `<div class="tlwrap">${svg}</svg><div class="ruler">${ruler}${flags}</div></div>`;
 }
 const laneKey = tl => tl ? `<div class="lanekey">${tl.lanes.map(l => `<span><i style="background:${LANE_COLORS[l.lane]}"></i>${esc(l.label)}</span>`).join('')}</div>` : '';
 
@@ -99,16 +101,16 @@ function songCard(s, rig, total) {
 }
 
 function roadCard(s) {
-  const rows = s.roadmap.map(r => `<tr><td>${esc(r.bars)}</td><td>${r.lh ? `<div class="lh">LH ${esc(r.lh)}</div>` : ''}${r.rh ? `<div class="rh">RH ${esc(r.rh)}</div>` : ''}${r.pad ? `<div class="confirm">PAD ${esc(r.pad)}</div>` : ''}</td></tr>`).join('');
+  const rows = s.roadmap.map(r => `<tr><td>${esc(r.bars)}</td><td>${r.lh ? `<div class="lh">LH ${esc(r.lh)}</div>` : ''}${r.rh ? `<div class="rh">RH ${esc(r.rh)}</div>` : ''}${r.pad ? `<div class="padrow">${esc(r.pad)}</div>` : ''}</td></tr>`).join('');
   return card(`<h2>Road map</h2><div class="kicker">${esc(s.barNote)}</div>
-    ${timeline(s.tl, null, { laneH: 34, h: 104 })}${laneKey(s.tl)}
+    ${timeline(s.tl, null, { laneH: 34, h: 104, events: s.events })}${laneKey(s.tl)}
     <table class="road"><tr><td>Bars</td><td>Play</td></tr>${rows}</table>`);
 }
 
 function patternCard(p, s) {
   const steps = p.notes.map(x => typeof x === 'number' ? { n: x, x: 1 } : x);
   const chips = steps.map((st, i) => `<span class="chip">${p.chord ? '' : `<b>${i+1}</b>`}${noteName(st.n)} <small>${st.n}</small>${st.x > 1 ? ` ×${st.x}` : ''}</span>`).join('');
-  return card(`${timeline(s.tl, p.at)}
+  return card(`${timeline(s.tl, p.at, { events: s.events })}
     <div class="cols pat">
       <div>${keyboard(steps, p.chord)}<div class="seq">${chips}</div></div>
       <div><div class="kicker"><span class="tag ${p.hand}">${p.hand}</span> ${conf(p.instrument)}</div>
@@ -119,7 +121,7 @@ function patternCard(p, s) {
 }
 
 function instrumentCard(s) {
-  const ins = s.instruments.map(i => `<div class="pad"><div class="num" style="border-color:var(--${i.slot.toLowerCase()})">${esc(i.slot)}</div><div><b>${esc(i.name)}</b><div class="sub">${esc(i.detail)}</div></div></div>`).join('');
+  const ins = s.instruments.map(i => `<div class="pad"><div class="num slot" style="border-color:${LANE_COLORS[i.slot.toLowerCase()] || '#888'}">${esc(i.slot)}</div><div><b>${esc(i.name)}</b><div class="sub">${esc(i.detail)}</div></div></div>`).join('');
   const sw = s.padSwitches.map(p => `<div class="pad"><div class="num">${p.pad}</div><div><b>Oxygen pad ${p.pad}</b>: ${esc(p.does)}<div class="sub">Starts: ${conf(p.start)}<br>Flip: ${conf(p.when)}</div></div></div>`).join('');
   return card(`<h2>Instruments</h2>${ins}<h3>Oxygen top pads</h3>${sw}`);
 }
