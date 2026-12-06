@@ -1,6 +1,6 @@
 # PTPD Live Rig Reference
 
-Phone practice reference for Coty's Reason live rig. Installable, works offline.
+Reason live rig visual reference
 
 - **Edit song content:** `songs.json` only. No build step. Push the change and the site updates in about a minute.
 - **Note names:** Reason naming, middle C (MIDI 60) = C3. Store notes as MIDI numbers; the app names them.
