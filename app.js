@@ -1,4 +1,5 @@
 // PTPD Live Rig reference. All content comes from songs.json.
+const short = n => n.replace(/^The /, '').replace('Transitions', 'Trans.');
 const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const OCT_COLORS = ['#bdbdbd','#bdbdbd','#ffb74d','#4fc3f7','#9ccc65','#f48fb1','#fff176','#ce93d8','#80cbc4'];
 const noteName = n => NAMES[n % 12] + (Math.floor(n / 12) - 2);   // Reason: 60 = C3
@@ -44,7 +45,7 @@ function keyboard(steps, chord) {
 }
 
 // ---------- song timeline (like Reason's track view) ----------
-const LANE_COLORS = { intro: '#f7941d', lh: '#a4c64a', rh: '#1fb8a2', pad: '#ffd54f' };
+const LANE_COLORS = { ak: '#f7941d', intro: '#f7941d', lh: '#a4c64a', rh: '#1fb8a2', pad: '#ffd54f' };
 function timeline(tl, at, opts = {}) {
   if (!tl) return '';
   const bpb = tl.beatsPerBar, ev = opts.events || [], bars = Math.max(tl.bars, ...ev.map(e => e.bar + 6)), LH = opts.laneH || 26, RULER = 4, PX = 8;  // PX = svg units per bar
@@ -52,7 +53,7 @@ function timeline(tl, at, opts = {}) {
   let svg = `<svg class="tl" style="height:${opts.h || 60}px" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">`;
   svg += `<rect width="${W}" height="${H}" fill="#2b2f36"/>`;
   lanes.forEach((ln, li) => {
-    const y0 = RULER + li * LH, col = LANE_COLORS[ln.lane] || '#999';
+    const y0 = RULER + li * LH, col = ln.color || LANE_COLORS[ln.lane] || '#999';
     const ps = ln.notes.map(n => n[2]); const lo = Math.min(...ps), hi = Math.max(...ps), span = Math.max(hi - lo, 1);
     // clip blocks: group notes with gaps under 2 bars
     let blocks = [], cur = null;
@@ -81,7 +82,7 @@ function timeline(tl, at, opts = {}) {
   const flags = ev.map(e => `<span class="flag" style="left:${(e.bar-1) / bars * 100}%">${esc(e.label)}</span>`).join('');
   return `<div class="tlwrap">${svg}</svg><div class="ruler">${ruler}${flags}</div></div>`;
 }
-const laneKey = tl => tl ? `<div class="lanekey">${tl.lanes.map(l => `<span><i style="background:${LANE_COLORS[l.lane]}"></i>${esc(l.label)}</span>`).join('')}</div>` : '';
+const laneKey = tl => tl ? `<div class="lanekey">${tl.lanes.map(l => `<span><i style="background:${l.color || LANE_COLORS[l.lane]}"></i>${esc(l.label)}</span>`).join('')}</div>` : '';
 
 // ---------- controller pad maps (match the physical layouts) ----------
 // Akai MPK Mini: 2 rows x 4. Bank A notes 48-51 top row, 52-55 bottom row (Coty's pad 1-8 order).
@@ -93,43 +94,44 @@ function akaiGrid(pads, lit) {
   };
   return `<div class="akai">${[...pads].sort((a, b) => a.note - b.note).map(cell).join('')}</div>`;
 }
-function akaiBankB(nav) {
-  const byNote = Object.fromEntries(nav.map(n => [n.note, n]));
-  const notes = [36, 37, 38, 39, 32, 33, 34, 35];  // top row, then bottom row
-  return `<div class="akai bankb">${notes.map(n => byNote[n]
-    ? `<div class="apad on nav"><div class="ps">${byNote[n].label.startsWith('Prev') ? '◀ Prev' : 'Next ▶'}</div><div class="pnote">${noteName(n)} · ${n}</div></div>`
-    : `<div class="apad off"></div>`).join('')}</div>`;
-}
-// Oxygen Pro 61: 2 rows x 8. Top-row pads switch Combinator buttons.
-function oxygenGrid(switches) {
-  const byPad = Object.fromEntries(switches.map(sw => [sw.pad, sw]));
+// Oxygen Pro 61: 2 rows x 8 pads (1-8 top, 9-16 bottom), bank buttons, 9 sliders.
+function oxygenGrid(ox, set) {
   let h = '<div class="oxy">';
   for (let i = 1; i <= 16; i++) {
-    const sw = i <= 8 ? byPad[i] : null;
-    h += sw ? `<div class="opad on"><b>${i}</b><span>${esc(sw.short || 'Switch ' + i)}</span></div>` : `<div class="opad off"></div>`;
+    const job = ox.pads[i];
+    const mine = set === undefined || i === 8 || i === 9 + set;
+    h += job ? `<div class="opad on ${i === 8 ? 'all' : ''} ${mine ? '' : 'dim'}"><b>${i}</b><span>${i === 8 ? 'Kill all' : esc(short(job.replace('Kill ', '').replace(/^\d\d /, '')))}</span></div>`
+             : `<div class="opad off"><b>${i}</b></div>`;
   }
   return h + '</div>';
+}
+function sliders(ox, set) {
+  return `<div class="sliders">${ox.sliders.map((lab, i) => {
+    const mine = set === undefined || i === set || i === 8;
+    return `<div class="sl ${mine ? 'on' : 'dim'}"><div class="track"><div class="cap"></div></div><b>${i + 1}</b><span>${esc(short(lab.replace(/^0\d /, '')))}</span></div>`;
+  }).join('')}</div>`;
 }
 
 // ---------- cards ----------
 const card = (html) => `<section class="card">${html}</section>`;
 
-function songCard(s, rig, total) {
-  const built = s.status === 'built';
+function songCard(s, total, prev, next) {
   let h = `<div class="kicker">Set ${s.set} of ${total} · ${esc(s.combinator)}</div><h2 class="big">${esc(s.name)}</h2>
   <div class="stats">
     <div class="stat"><div class="lbl">Tempo</div><div class="big">${s.bpm}</div></div>
     <div class="stat"><div class="lbl">Time</div><div class="big">${esc(s.timeSig)}</div></div>
   </div>`;
-  if (!built) return card(h + `<p class="empty">Not built yet. Old number: ${esc(s.oldNumber)}.</p>`);
-
-  let r = `<h3>Arrive</h3><p>${conf(s.arrive)}</p><h3>Leave</h3><p>${conf(s.leave)}</p>`;
-  if (s.confirm?.length) r += `<div class="tbc"><b>To confirm</b><ul>${s.confirm.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>`;
-  return card(`<div class="cols"><div>${h}<p class="hint">Swipe left for cards · up/down for songs</p></div><div>${r}</div></div>`);
+  const inCarry = prev?.samples?.find(x => x.carry), outCarry = s.samples?.find(x => x.carry);
+  const arrive = !prev ? 'Opens the set.' : inCarry ? `${inCarry.sample} (Akai pad ${inCarry.pad}) is still ringing from ${prev.name}.` : `Clean start after ${prev.name}.`;
+  const leave = !next ? 'Ends the set.' : outCarry ? `${outCarry.sample} (Akai pad ${outCarry.pad}) rings into ${next.name}.` : `Clean ending into ${next.name}.`;
+  let r = `<h3>Arrive</h3><p>${esc(arrive)}</p><h3>Leave</h3><p>${esc(leave)}</p>`;
+  if (s.inProgress) r += `<div class="tbc">Still in progress: notes and patterns will change.</div>`;
+  if (!s.curated) r += `<p class="hint">Patterns on this song are auto-detected from the Live Rig MIDI. Tell me what to rename, merge or drop.</p>`;
+  return card(`<div class="cols"><div>${h}</div><div>${r}</div></div>`);
 }
 
 function roadCard(s) {
-  const rows = s.roadmap.map(r => `<tr><td>${esc(r.bars)}</td><td>${r.lh ? `<div class="lh">LH ${esc(r.lh)}</div>` : ''}${r.rh ? `<div class="rh">RH ${esc(r.rh)}</div>` : ''}${r.pad ? `<div class="padrow">${esc(r.pad)}</div>` : ''}</td></tr>`).join('');
+  const rows = s.roadmap.map(r => `<tr><td>${esc(r.bars)}</td><td>${r.ak ? `<div class="ak">AK ${esc(r.ak)}</div>` : ''}${r.lh ? `<div class="lh">LH ${esc(r.lh)}</div>` : ''}${r.rh ? `<div class="rh">RH ${esc(r.rh)}</div>` : ''}${r.pad ? `<div class="padrow">${esc(r.pad)}</div>` : ''}</td></tr>`).join('');
   return card(`<h2>Road map</h2><div class="kicker">${esc(s.barNote)}</div>
     ${timeline(s.tl, null, { laneH: 34, h: 104, events: s.events })}${laneKey(s.tl)}
     <table class="road"><tr><td>Bars</td><td>Play</td></tr>${rows}</table>`);
@@ -148,32 +150,46 @@ function patternCard(p, s) {
     </div>`);
 }
 
-function instrumentCard(s) {
-  const ins = s.instruments.map(i => `<div class="pad"><div class="num slot" style="border-color:${LANE_COLORS[i.slot.toLowerCase()] || '#888'}">${esc(i.slot)}</div><div><b>${esc(i.name)}</b><div class="sub">${esc(i.detail)}</div></div></div>`).join('');
-  const sw = s.padSwitches.map(p => `<div class="pad"><div class="num">${p.pad}</div><div><b>Oxygen pad ${p.pad}</b>: ${esc(p.does)}<div class="sub">Starts: ${conf(p.start)}<br>Flip: ${conf(p.when)}</div></div></div>`).join('');
-  return card(`<div class="cols"><div><h2>Instruments</h2>${ins}</div><div><h3>Oxygen pads</h3>${oxygenGrid(s.padSwitches)}${sw}</div></div>`);
+function instrumentCard(s, rig) {
+  const ins = s.instruments.map(i => `<div class="pad"><div class="num slot" style="border-color:${LANE_COLORS[i.slot.toLowerCase()] || '#888'}">${esc(i.slot)}</div><div><b>${esc(i.name)}</b><div class="sub">${conf(i.detail)}</div></div></div>`).join('');
+  const ox = rig.oxygen;
+  return card(`<div class="cols"><div><h2>Instruments</h2>${ins}<p class="sub">${esc(ox.knobs)}. <span class="confirm">Knob order to confirm</span></p></div>
+    <div><h3>Oxygen</h3>${oxygenGrid(ox, s.set)}
+      <p class="sub">Pad ${9 + s.set} kills ${esc(s.name)}. Pad 8 kills everything. Slider ${s.set + 1} is ${esc(s.name)}'s volume.</p>
+      ${sliders(ox, s.set + 0)}</div></div>`);
 }
 
 function samplesCard(s, rig) {
+  if (!s.samples.length) return card(`<h2>Sample pads</h2><p class="empty">No samples in this song.</p>`);
   const rows = s.samples.map(p => `<div class="pad"><div class="num">${p.pad}</div><div><b>${esc(p.sample)}</b> <small>${noteName(p.note)} · ${p.note}</small><div class="sub">${esc(p.behavior)}</div><div>${conf(p.when)}</div></div></div>`).join('');
   return card(`<div class="cols"><div><h2>Sample pads</h2><div class="kicker">Akai bank A · 00 - Transitions</div>${akaiGrid(rig.samplePads, s.samples.map(x => x.note))}</div><div>${rows}</div></div>`);
 }
 
 function effectsCard(s) {
-  return card(`<h2>Effects check</h2><ul>${s.effects.map(e => `<li>${esc(e)}</li>`).join('')}</ul>`);
+  return card(`<h2>Effects check</h2><div class="kicker">Tempo unsync list</div><ul class="fx">${s.effects.map(e => `<li class="${e.startsWith('✓') ? 'done' : ''}">${esc(e)}</li>`).join('')}</ul>`);
 }
 
-function changeCard(s) {
-  return card(`<div class="kicker">Next: ${esc(s.change.next)}</div><h2>Song change</h2>
-    <ol class="steps">${s.change.steps.map(x => `<li>${conf(x)}</li>`).join('')}</ol>`);
+function changeCard(s, next) {
+  if (!next) return card(`<h2>End of set</h2><ol class="steps"><li>Let the last sound ring out</li><li>Kill anything still ringing: Oxygen pad 8</li></ol>`);
+  const carry = s.samples.find(x => x.carry);
+  const steps = [];
+  if (carry) steps.push(`Hit ${carry.sample} on Akai pad ${carry.pad} (bar ${carry.bars[carry.bars.length - 1].toFixed(0)})`);
+  steps.push('Press the Oxygen Next bank button');
+  steps.push(`Check Reason shows ${next.combinator}`);
+  steps.push(carry ? `Let ${carry.sample} ring. Kill it with Oxygen pad 9 (00 Transitions) if needed` : `If ${s.name} is still ringing: Oxygen pad ${9 + s.set}`);
+  return card(`<div class="kicker">Next: ${esc(next.name)}</div><h2>Song change</h2><ol class="steps">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`);
 }
 
 function rigCard(rig) {
+  const ox = rig.oxygen;
   return [
-    card(`<div class="rigtop"><div><div class="kicker">Akai bank A · samples</div>${akaiGrid(rig.samplePads)}</div>
-      <div><div class="kicker">Bank B · songs</div>${akaiBankB(rig.navPads)}</div></div>`),
+    card(`<div class="kicker">Akai bank A · samples (00 - Transitions)</div><div class="rigtop">${akaiGrid(rig.samplePads)}</div>`),
+    card(`<div class="cols wideleft"><div><div class="kicker">Oxygen pads · bottom row kills that song's ringing sounds</div>${oxygenGrid(ox)}
+        <div class="bankbtns"><span>Bank ◀ ${esc(ox.bank.prev)}</span><span>Bank ▶ ${esc(ox.bank.next)}</span></div>
+        <p class="sub">Pads 1-7: no assignment. ${esc(ox.knobs)}.</p></div>
+      <div><div class="kicker">Oxygen sliders · volume</div>${sliders(ox)}</div></div>`),
     card(`<div class="cols"><div><h2>Carry a sample over</h2><ol class="steps">${rig.carryOver.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-      <div><h3>Notes</h3><p>${esc(rig.noteNaming)}</p><p>Pad numbers here run top row then bottom row. The Akai prints them the other way round.</p></div></div>`)
+      <div><h3>Notes</h3><p>${esc(rig.noteNaming)}</p><p>Akai pad numbers run top row, then bottom row. The Akai prints them the other way round.</p></div></div>`)
   ].join('');
 }
 
@@ -186,16 +202,15 @@ function render(data) {
   state.songs = [{ name: 'Rig', label: 'Rig setup' }, ...data.songs];
   let html = `<div class="song" data-i="0">${rigCard(data.rig)}</div>`;
   data.songs.forEach((s, i) => {
-    let cards = songCard(s, data.rig, total);
-    if (s.status === 'built') {
-      cards += roadCard(s) + s.patterns.map(p => patternCard(p, s)).join('') + instrumentCard(s) + samplesCard(s, data.rig) + effectsCard(s) + changeCard(s);
-    }
+    const prev = data.songs[i - 1], next = data.songs[i + 1];
+    let cards = songCard(s, total, prev, next);
+    cards += roadCard(s) + s.patterns.map(p => patternCard(p, s)).join('') + instrumentCard(s, data.rig) + samplesCard(s, data.rig) + effectsCard(s) + changeCard(s, next);
     html += `<div class="song" data-i="${i + 1}">${cards}</div>`;
   });
   main.innerHTML = html;
   menu.innerHTML = state.songs.map((s, i) => i === 0
     ? `<button data-go="0"><span>Pads</span></button>`
-    : `<button data-go="${i}" class="${s.status === 'built' ? '' : 'off'}"><span>${s.set}. ${esc(s.name)}</span><span class="meta">${s.bpm} · ${esc(s.timeSig)}</span></button>`).join('');
+    : `<button data-go="${i}" class="${s.inProgress ? 'off' : ''}"><span>${s.set}. ${esc(s.name)}</span><span class="meta">${s.bpm} · ${esc(s.timeSig)}</span></button>`).join('');
   menu.onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return;
     main.children[+b.dataset.go].scrollIntoView(); menu.hidden = true; };
   document.getElementById('menuBtn').onclick = () => { menu.hidden = !menu.hidden; };
@@ -216,7 +231,7 @@ function updateTitle() {
 
 fetch('songs.json', { cache: 'no-cache' })
   .then(r => r.json())
-  .then(data => Promise.all(data.songs.filter(x => x.status === 'built').map(x =>
+  .then(data => Promise.all(data.songs.map(x =>
       fetch(`timelines/${x.id}.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(tl => { x.tl = tl; }).catch(() => {})
     )).then(() => data))
   .then(render)

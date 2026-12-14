@@ -7,3 +7,9 @@ Reason live rig visual reference
 - **Mark unknowns:** put "to confirm" in any text field and it shows in yellow.
 - **Repeated notes in a pattern:** use `{ "n": 36, "x": 24 }` for "C1 x24".
 - **Chords:** add `"chord": true` to a pattern.
+
+## Rebuild from MIDI
+
+`python3 tools/build_from_midi.py <Live Rig.mid> <Recording Rig.mid>` (needs `pip install mido`).
+The Live Rig file supplies the notes you play; the Recording Rig file supplies bar lines, time signatures and part names.
+It regenerates `timelines/*.json` and the sample cues, plus auto-detected patterns for songs not marked `"curated": true`.

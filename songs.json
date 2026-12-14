@@ -2,18 +2,6 @@
   "updated": "2026-12-06",
   "rig": {
     "noteNaming": "Reason naming: middle C (MIDI 60) = C3. MIDI-OX shows notes one octave higher.",
-    "navPads": [
-      {
-        "label": "Previous song",
-        "where": "Akai bank B, top-right pad",
-        "note": 39
-      },
-      {
-        "label": "Next song",
-        "where": "Akai bank B, bottom-right pad",
-        "note": 35
-      }
-    ],
     "samplePads": [
       {
         "pad": 1,
@@ -73,11 +61,40 @@
       }
     ],
     "carryOver": [
-      "Hit the sample pad (bank A)",
-      "Flip Akai to bank B",
-      "Hit Next (bottom-right)",
-      "Flip Akai back to bank A"
-    ]
+      "Hit the sample on the Akai (bank A)",
+      "Press the Oxygen Next bank button",
+      "Check Reason shows the next song",
+      "Let the sample ring. Kill it with its song's kill pad if needed"
+    ],
+    "oxygen": {
+      "pads": {
+        "8": "Kill all notes",
+        "9": "Kill 00 Transitions",
+        "10": "Kill 01 Salome",
+        "11": "Kill 02 The Road",
+        "12": "Kill 03 Mothers",
+        "13": "Kill 04 Your Gift",
+        "14": "Kill 05 Moment",
+        "15": "Kill 06 The Adelaide",
+        "16": "Kill 07 Untitled"
+      },
+      "bank": {
+        "prev": "Previous song",
+        "next": "Next song"
+      },
+      "sliders": [
+        "00 Transitions",
+        "01 Salome",
+        "02 The Road",
+        "03 Mothers",
+        "04 Your Gift",
+        "05 Moment",
+        "06 The Adelaide",
+        "07 Untitled",
+        "Master"
+      ],
+      "knobs": "Knobs 1-4: volume of each instrument in the active song"
+    }
   },
   "songs": [
     {
@@ -90,30 +107,18 @@
       "timeSig": "3/4",
       "status": "built",
       "barNote": "Bars count from Salome's first note, in 3/4. Export bar = song bar + 425.",
-      "arrive": "Opens the set.",
-      "leave": "Into The Road. Carry-over sample? (to confirm)",
-      "confirm": [
-        "Anything carried over into The Road"
-      ],
       "roadmap": [
         {
           "bars": "1-64",
-          "lh": "rest",
-          "rh": "Heart Organ intro x8"
-        },
-        {
-          "bars": "65",
-          "pad": "Oxygen pad 1: Heart Organ off, Warblers on (first LH note)"
+          "ak": "Heart Organ intro x8"
         },
         {
           "bars": "65-80",
-          "lh": "A x2",
-          "rh": ""
+          "lh": "A x2"
         },
         {
           "bars": "81-84",
-          "lh": "Pickup C2",
-          "rh": ""
+          "lh": "Pickup C2"
         },
         {
           "bars": "85-132",
@@ -122,8 +127,7 @@
         },
         {
           "bars": "133-155",
-          "lh": "C x4",
-          "rh": ""
+          "lh": "C x4"
         },
         {
           "bars": "156-187",
@@ -136,40 +140,33 @@
           "rh": "Stabs 189-196"
         },
         {
-          "bars": "206-237",
-          "lh": "D x4, end C2 C2",
-          "rh": ""
+          "bars": "205-236",
+          "lh": "D x4, end C2 C2"
         },
         {
           "bars": "239-251",
-          "lh": "E x4, hold C1",
-          "rh": ""
+          "lh": "E x4, hold C1"
         },
         {
-          "bars": "251",
-          "pad": "Oxygen pad 1: back to Heart Organ"
+          "bars": "251-315",
+          "ak": "Heart Organ outro"
         },
         {
-          "bars": "251-319",
-          "lh": "rest",
-          "rh": "Heart Organ outro"
-        },
-        {
-          "bars": "348",
-          "pad": "Akai pad 1: Dialogue (export bar 773)"
+          "bars": "298-339",
+          "pad": "Akai pad 1: Dialogue. 5 stutter hits, hold at bar 339"
         }
       ],
       "patterns": [
         {
           "id": "rh-intro",
-          "hand": "RH",
+          "hand": "AK",
           "name": "Heart Organ intro / outro",
           "notes": [60, 62, 63, 67],
           "rhythm": "Long tones, 8 bars per pass: C3 held about 4 bars, D3 2 bars, D#3 1 bar, G3 1 bar.",
-          "times": 8,
-          "where": "Intro bars 1-64. Outro: one C3 at bar 251, then the figure from bar 263.",
-          "instrument": "Heart Organ",
-          "at": [[1, 65], [251, 320]]
+          "times": 16,
+          "where": "Intro bars 1-64. Outro from bar 251: first C3 held about 12 bars, then the figure.",
+          "instrument": "Heart Organ (Akai keys)",
+          "at": [[1, 65], [251.25, 316]]
         },
         {
           "id": "lh-a",
@@ -245,9 +242,9 @@
           "notes": [53, 51, 55, 53, 53, 51, 46, 48],
           "rhythm": "8 bars per pass. First pass skips the opening F2.",
           "times": 4,
-          "where": "Bars 206-237. Ends on C2, C2.",
+          "where": "Bars 205-236. Ends on C2, C2.",
           "instrument": "Gritty Warbler",
-          "at": [[206, 214], [214, 222], [222, 230], [230, 238]]
+          "at": [[205, 213], [213, 221], [221, 229], [229, 237]]
         },
         {
           "id": "lh-e",
@@ -271,9 +268,9 @@
       ],
       "instruments": [
         {
-          "slot": "Intro",
+          "slot": "AK",
           "name": "Heart Organ",
-          "detail": "Patch default. Plays the intro and outro on C3-G3"
+          "detail": "Akai keys, from 00 - Transitions. Intro and outro"
         },
         {
           "slot": "LH",
@@ -286,54 +283,29 @@
           "detail": "RH phrase and chord stabs"
         }
       ],
-      "padSwitches": [
-        {
-          "pad": 1,
-          "does": "Heart Organ to zero, Gritty + Dissonant Warbler to default level. Hit again to swap back",
-          "start": "Heart Organ on (patch default). Pad 1 = Oxygen top-left pad",
-          "when": "Bar 65 (export 490), on the first LH note. Back to Heart Organ at bar 251 (export 676) for the outro",
-          "short": "Swap"
-        }
-      ],
       "samples": [
         {
           "pad": 1,
           "note": 48,
           "sample": "Dialogue",
-          "behavior": "Hold. Stutter, then hold",
-          "when": "Bar 348 (export 773), halfway through the outro"
+          "behavior": "Hold. Very short release: stutter, then hold",
+          "when": "6 hits, bars 298-339",
+          "bars": [298.2, 310.56, 319.54, 326.61, 334.55, 339.38],
+          "carry": false
         }
       ],
       "effects": [
-        "Tempo unsync done: Gritty Warbler LFO 1 2.33 Hz, LFO 2 4.67 Hz",
-        "Tempo unsync done: Dissonant Warbler LFO 1 2.33 Hz, LFO 2 4.67 Hz"
+        "✓ Gritty Warbler: LFO 1 2.33 Hz, LFO 2 4.67 Hz",
+        "✓ Dissonant Warbler: LFO 1 2.33 Hz, LFO 2 4.67 Hz"
       ],
-      "change": {
-        "next": "The Road",
-        "steps": [
-          "Let Salome's last note ring out",
-          "Carry a sample over? Hit it now (to confirm)",
-          "Flip Akai to bank B",
-          "Hit Next: bottom-right pad (B0 / 35)",
-          "Flip Akai back to bank A",
-          "Check Reason shows 02 - The Road"
-        ]
-      },
       "exportOffset": 425,
       "events": [
         {
-          "bar": 65,
-          "label": "Pad 1"
-        },
-        {
-          "bar": 251,
-          "label": "Pad 1"
-        },
-        {
-          "bar": 348,
+          "bar": 298.2,
           "label": "Dialogue"
         }
-      ]
+      ],
+      "curated": true
     },
     {
       "id": "the-road",
@@ -342,8 +314,254 @@
       "name": "The Road",
       "oldNumber": "5",
       "bpm": 155,
-      "timeSig": "4/4",
-      "status": "not built"
+      "timeSig": "3/4",
+      "status": "built",
+      "instruments": [
+        {
+          "slot": "RH",
+          "name": "Dissonance",
+          "detail": "Plays two octaves up (C4-G#5)"
+        },
+        {
+          "slot": "LH",
+          "name": "LH Bass",
+          "detail": "to confirm"
+        },
+        {
+          "slot": "RH",
+          "name": "RH Glitch",
+          "detail": "Plays one octave up. to confirm"
+        }
+      ],
+      "effects": [
+        "☐ Dissonance: LFO 1 (was 1/4) to 2.58 Hz"
+      ],
+      "barNote": "Bars count from bar 1 in the Recording Rig, in 3/4.",
+      "samples": [
+        {
+          "pad": 8,
+          "note": 55,
+          "sample": "808",
+          "behavior": "One-shot. Long release",
+          "when": "6 hits, bars 193-213",
+          "bars": [192.67, 196.67, 200.67, 204.67, 208.67, 212.67],
+          "carry": false
+        },
+        {
+          "pad": 2,
+          "note": 49,
+          "sample": "Outro",
+          "behavior": "Loops. Extra long release",
+          "when": "Bar 216. Rings into Mothers",
+          "bars": [216.26],
+          "carry": true
+        }
+      ],
+      "events": [
+        {
+          "bar": 192.67,
+          "label": "808"
+        },
+        {
+          "bar": 216.26,
+          "label": "Outro"
+        }
+      ],
+      "patterns": [
+        {
+          "hand": "RH",
+          "lane": "RH Dissonant",
+          "notes": [84, 86, 84, 86, 84, 91, 84, 91],
+          "times": 4,
+          "at": [[1.0, 9.0], [19.67, 27.67], [62.33, 70.33], [81.0, 89.0]],
+          "where": "Bars 1-8, 19-27, 62-70, 81-88",
+          "rhythm": "Long notes.",
+          "id": "the-road-0",
+          "name": "A: RH Dissonant",
+          "instrument": "RH Dissonant"
+        },
+        {
+          "hand": "RH",
+          "lane": "RH Dissonant",
+          "notes": [92, 84, 83, 91, 87, 80, 79, 86, 80, 84, 87, 80, 84, 86],
+          "times": 2,
+          "at": [[141.67, 171.67]],
+          "where": "Bars 141-171 (x2)",
+          "rhythm": "Long notes, about 15 bars per pass.",
+          "id": "the-road-1",
+          "name": "B: RH Dissonant",
+          "instrument": "RH Dissonant"
+        },
+        {
+          "hand": "LH",
+          "lane": "LH Bass",
+          "notes": [
+            50,
+            48,
+            55,
+            {
+              "n": 48,
+              "x": 3
+            }
+          ],
+          "times": 16,
+          "at": [[9.0, 37.67], [70.33, 99.0]],
+          "where": "Bars 9-37 (x8), 70-98 (x8)",
+          "rhythm": "Half notes, about 3 bars per pass.",
+          "id": "the-road-2",
+          "name": "C: LH Bass",
+          "instrument": "LH Bass"
+        },
+        {
+          "hand": "LH",
+          "lane": "LH Bass",
+          "notes": [
+            {
+              "n": 48,
+              "x": 9
+            }
+          ],
+          "times": 4,
+          "at": [[40.33, 43.33], [45.33, 48.33], [52.67, 54.33], [57.67, 59.33]],
+          "where": "Bars 40-43, 45-48, 52-54, 57-59",
+          "rhythm": "Quarter notes.",
+          "id": "the-road-3",
+          "name": "D: LH Bass",
+          "instrument": "LH Bass"
+        },
+        {
+          "hand": "LH",
+          "lane": "LH Bass",
+          "notes": [
+            {
+              "n": 48,
+              "x": 3
+            },
+            60,
+            {
+              "n": 48,
+              "x": 5
+            },
+            51,
+            50,
+            48,
+            46,
+            {
+              "n": 48,
+              "x": 3
+            },
+            60,
+            {
+              "n": 48,
+              "x": 5
+            },
+            53,
+            56,
+            55
+          ],
+          "times": 2,
+          "at": [[101.67, 123.67]],
+          "where": "Bars 101-123 (x2)",
+          "rhythm": "Quarter notes, about 11 bars per pass.",
+          "id": "the-road-4",
+          "name": "E: LH Bass",
+          "instrument": "LH Bass"
+        },
+        {
+          "hand": "LH",
+          "lane": "LH Bass",
+          "notes": [
+            {
+              "n": 48,
+              "x": 4
+            },
+            49,
+            {
+              "n": 48,
+              "x": 2
+            },
+            49,
+            {
+              "n": 48,
+              "x": 2
+            },
+            56,
+            55,
+            51,
+            48,
+            51
+          ],
+          "times": 5,
+          "at": [[123.67, 212.67]],
+          "where": "Bars 123-212 (x5)",
+          "rhythm": "8th notes.",
+          "id": "the-road-5",
+          "name": "F: LH Bass",
+          "instrument": "LH Bass"
+        }
+      ],
+      "roadmap": [
+        {
+          "bars": "1-8",
+          "rh": "A x1 (RH Dissonant)"
+        },
+        {
+          "bars": "9-37",
+          "lh": "C x8 (LH Bass)"
+        },
+        {
+          "bars": "19-27",
+          "rh": "A x1 (RH Dissonant)"
+        },
+        {
+          "bars": "40-43",
+          "lh": "D x1 (LH Bass)"
+        },
+        {
+          "bars": "45-48",
+          "lh": "D x1 (LH Bass)"
+        },
+        {
+          "bars": "52-54",
+          "lh": "D x1 (LH Bass)"
+        },
+        {
+          "bars": "57-59",
+          "lh": "D x1 (LH Bass)"
+        },
+        {
+          "bars": "62-70",
+          "rh": "A x1 (RH Dissonant)"
+        },
+        {
+          "bars": "70-98",
+          "lh": "C x8 (LH Bass)"
+        },
+        {
+          "bars": "81-88",
+          "rh": "A x1 (RH Dissonant)"
+        },
+        {
+          "bars": "101-123",
+          "lh": "E x2 (LH Bass)"
+        },
+        {
+          "bars": "123-212",
+          "lh": "F x5 (LH Bass)"
+        },
+        {
+          "bars": "141-171",
+          "rh": "B x2 (RH Dissonant)"
+        },
+        {
+          "bars": "193",
+          "pad": "Akai pad 8: 808"
+        },
+        {
+          "bars": "216",
+          "pad": "Akai pad 2: Outro"
+        }
+      ]
     },
     {
       "id": "mothers",
@@ -352,8 +570,215 @@
       "name": "Mothers",
       "oldNumber": "4",
       "bpm": 150,
-      "timeSig": "4/4",
-      "status": "not built"
+      "timeSig": "3/4",
+      "status": "built",
+      "instruments": [
+        {
+          "slot": "RH",
+          "name": "Growler",
+          "detail": "Waka effect"
+        },
+        {
+          "slot": "?",
+          "name": "Other parts",
+          "detail": "LH (up an octave), RH (down an octave), RH Bass + RH Ending (up an octave). Names to confirm"
+        }
+      ],
+      "effects": [
+        "☐ Growler: Tremor (was 1/8) to 5.00 Hz"
+      ],
+      "barNote": "Bars count from bar 1 in the Recording Rig, in 3/4.",
+      "samples": [
+        {
+          "pad": 8,
+          "note": 55,
+          "sample": "808",
+          "behavior": "One-shot. Long release",
+          "when": "4 hits, bars 300-314",
+          "bars": [300.0, 304.67, 309.34, 313.67],
+          "carry": false
+        }
+      ],
+      "events": [
+        {
+          "bar": 300.0,
+          "label": "808"
+        }
+      ],
+      "patterns": [
+        {
+          "hand": "LH",
+          "lane": "LH",
+          "notes": [
+            43,
+            48,
+            50,
+            43,
+            41,
+            {
+              "n": 43,
+              "x": 2
+            },
+            48,
+            50,
+            43,
+            41,
+            43,
+            {
+              "n": 41,
+              "x": 2
+            }
+          ],
+          "times": 3,
+          "at": [[9.44, 71.22]],
+          "where": "Bars 9-71 (x3)",
+          "rhythm": "Long notes.",
+          "id": "mothers-0",
+          "name": "A: LH",
+          "instrument": "LH"
+        },
+        {
+          "hand": "RH",
+          "lane": "RH",
+          "notes": [
+            {
+              "n": 43,
+              "x": 2
+            },
+            {
+              "n": 44,
+              "x": 2
+            },
+            {
+              "n": 46,
+              "x": 2
+            },
+            48,
+            {
+              "n": 43,
+              "x": 2
+            },
+            44,
+            {
+              "n": 39,
+              "x": 2
+            },
+            41
+          ],
+          "times": 8,
+          "at": [[72.0, 136.0]],
+          "where": "Bars 72-135 (x8)",
+          "rhythm": "Half notes, about 8 bars per pass.",
+          "id": "mothers-1",
+          "name": "B: RH",
+          "instrument": "RH"
+        },
+        {
+          "hand": "RH",
+          "lane": "RH Bass",
+          "notes": [
+            {
+              "n": 60,
+              "x": 14
+            },
+            {
+              "n": 63,
+              "x": 5
+            },
+            {
+              "n": 65,
+              "x": 4
+            }
+          ],
+          "times": 20,
+          "at": [[136.0, 157.33], [178.67, 198.67], [218.67, 281.33]],
+          "where": "Bars 136-157 (x4), 178-198 (x4), 218-281 (x12)",
+          "rhythm": "8th notes, about 6 bars per pass.",
+          "id": "mothers-2",
+          "name": "C: RH Bass",
+          "instrument": "RH Bass"
+        },
+        {
+          "hand": "RH",
+          "lane": "RH Bass",
+          "notes": [
+            58,
+            {
+              "n": 60,
+              "x": 3
+            }
+          ],
+          "times": 16,
+          "at": [[281.33, 300.0]],
+          "where": "Bars 281-299 (x16)",
+          "rhythm": "Quarter notes, about 1 bar per pass.",
+          "id": "mothers-3",
+          "name": "D: RH Bass",
+          "instrument": "RH Bass"
+        },
+        {
+          "hand": "RH",
+          "lane": "RH Bass",
+          "notes": [70, 72, 60, 72, 60, 72, 60, 72],
+          "times": 12,
+          "at": [[300.0, 314.0]],
+          "where": "Bars 300-313 (x12)",
+          "rhythm": "8th notes, about 1 bar per pass.",
+          "id": "mothers-4",
+          "name": "E: RH Bass",
+          "instrument": "RH Bass"
+        },
+        {
+          "hand": "RH",
+          "lane": "Other",
+          "notes": [82, 84],
+          "times": 12,
+          "at": [[300.0, 313.17]],
+          "where": "Bars 300-313 (x12)",
+          "rhythm": "8th notes, about 1 bar per pass.",
+          "id": "mothers-5",
+          "name": "F: Other",
+          "instrument": "Other"
+        }
+      ],
+      "roadmap": [
+        {
+          "bars": "9-71",
+          "lh": "A x3 (LH)"
+        },
+        {
+          "bars": "72-135",
+          "rh": "B x8 (RH)"
+        },
+        {
+          "bars": "136-157",
+          "rh": "C x4 (RH Bass)"
+        },
+        {
+          "bars": "178-198",
+          "rh": "C x4 (RH Bass)"
+        },
+        {
+          "bars": "218-281",
+          "rh": "C x12 (RH Bass)"
+        },
+        {
+          "bars": "281-299",
+          "rh": "D x16 (RH Bass)"
+        },
+        {
+          "bars": "300-313",
+          "rh": "E x12 (RH Bass)"
+        },
+        {
+          "bars": "300-313",
+          "rh": "F x12 (Other)"
+        },
+        {
+          "bars": "300",
+          "pad": "Akai pad 8: 808"
+        }
+      ]
     },
     {
       "id": "your-gift",
@@ -363,7 +788,92 @@
       "oldNumber": "1",
       "bpm": 132,
       "timeSig": "4/4",
-      "status": "not built"
+      "status": "built",
+      "instruments": [
+        {
+          "slot": "LH",
+          "name": "Bass",
+          "detail": ""
+        }
+      ],
+      "effects": [
+        "✓ Bass: Thor delay 339 ms",
+        "✓ Bass: Thor Rate 8.80 Hz",
+        "☐ Bass: DDL-1 1 to 227 ms",
+        "☐ Bass: DDL-1 2 to 341 ms",
+        "☐ Bass: Scream 4 LFO to 0.367 Hz",
+        "☐ Bass: confirm CF-101 1, CF-101 2, PH-90 are free (70 BPM test)"
+      ],
+      "barNote": "Bars count from bar 1 in the Recording Rig, in 4/4.",
+      "samples": [
+        {
+          "pad": 3,
+          "note": 50,
+          "sample": "Drone",
+          "behavior": "One-shot. Extra long release",
+          "when": "Bar 148. Rings into Moment",
+          "bars": [147.5],
+          "carry": true
+        }
+      ],
+      "events": [
+        {
+          "bar": 147.5,
+          "label": "Drone"
+        }
+      ],
+      "patterns": [
+        {
+          "hand": "LH",
+          "lane": "LH Bass",
+          "notes": [49, 48],
+          "times": 128,
+          "at": [[1.0, 5.0], [6.5, 10.5], [12.0, 16.0], [17.5, 21.5], [26.01, 38.81], [40.5, 44.5], [46.0, 50.0], [51.5, 55.5]],
+          "where": "Bars 1-4 (x16), 6-10 (x16), 12-15 (x16), 17-21 (x16), 26-38 (x16), 40-44 (x16), 46-49 (x16), 51-55 (x16)",
+          "rhythm": "Quarter notes.",
+          "id": "your-gift-0",
+          "name": "A: LH Bass",
+          "instrument": "LH Bass"
+        }
+      ],
+      "roadmap": [
+        {
+          "bars": "1-4",
+          "lh": "A x16 (LH Bass)"
+        },
+        {
+          "bars": "6-10",
+          "lh": "A x16 (LH Bass)"
+        },
+        {
+          "bars": "12-15",
+          "lh": "A x16 (LH Bass)"
+        },
+        {
+          "bars": "17-21",
+          "lh": "A x16 (LH Bass)"
+        },
+        {
+          "bars": "26-38",
+          "lh": "A x16 (LH Bass)"
+        },
+        {
+          "bars": "40-44",
+          "lh": "A x16 (LH Bass)"
+        },
+        {
+          "bars": "46-49",
+          "lh": "A x16 (LH Bass)"
+        },
+        {
+          "bars": "51-55",
+          "lh": "A x16 (LH Bass)"
+        },
+        {
+          "bars": "148",
+          "pad": "Akai pad 3: Drone"
+        }
+      ]
     },
     {
       "id": "moment",
@@ -373,7 +883,59 @@
       "oldNumber": "5.2",
       "bpm": 115,
       "timeSig": "4/4",
-      "status": "not built"
+      "status": "built",
+      "instruments": [
+        {
+          "slot": "RH",
+          "name": "Piano",
+          "detail": "to confirm"
+        }
+      ],
+      "effects": [
+        "☐ No tempo-linked devices listed. Run the 70 BPM test"
+      ],
+      "barNote": "Bars count from bar 1 in the Recording Rig, in 4/4.",
+      "samples": [
+        {
+          "pad": 4,
+          "note": 51,
+          "sample": "Ocean waves",
+          "behavior": "Loops while held. 3 s release",
+          "when": "Bar 44. Rings into The Adelaide",
+          "bars": [44.46],
+          "carry": true
+        }
+      ],
+      "events": [
+        {
+          "bar": 44.46,
+          "label": "Ocean waves"
+        }
+      ],
+      "patterns": [
+        {
+          "hand": "RH",
+          "lane": "Piano",
+          "notes": [75, 74, 72, 75, 72, 74, 75, 77, 79, 74, 75, 72, 74, 75, 72, 79, 77, 74, 72, 67, 69, 70, 69, 65, 67, 63, 62, 67, 69, 63, 62, 63, 60, 70],
+          "times": 1,
+          "at": [[5.39, 50.25]],
+          "where": "Bars 5-39",
+          "rhythm": "Through-composed: play it as written.",
+          "id": "moment-0",
+          "name": "A: Piano",
+          "instrument": "Piano"
+        }
+      ],
+      "roadmap": [
+        {
+          "bars": "5-39",
+          "rh": "A x1 (Piano)"
+        },
+        {
+          "bars": "44",
+          "pad": "Akai pad 4: Ocean waves"
+        }
+      ]
     },
     {
       "id": "the-adelaide",
@@ -383,7 +945,330 @@
       "oldNumber": "2",
       "bpm": 116,
       "timeSig": "4/4",
-      "status": "not built"
+      "status": "built",
+      "instruments": [
+        {
+          "slot": "LH",
+          "name": "Warbler",
+          "detail": ""
+        },
+        {
+          "slot": "RH",
+          "name": "Dissonance",
+          "detail": ""
+        },
+        {
+          "slot": "AK",
+          "name": "Choir",
+          "detail": "Akai keys, from 00 - Transitions"
+        }
+      ],
+      "effects": [
+        "☐ Warbler: LFO 1 to 1.93 Hz, LFO 2 to 3.87 Hz",
+        "☐ Dissonance: Thor delay 388 ms, Thor Rate 7.73 Hz",
+        "☐ Choir: Thor delay 388 ms, Thor Rate 3.87 Hz",
+        "☐ Choir: confirm PH-90 is free (70 BPM test)"
+      ],
+      "barNote": "Bars count from bar 1 in the Recording Rig, in 4/4.",
+      "samples": [
+        {
+          "pad": 5,
+          "note": 52,
+          "sample": "Sonar ping",
+          "behavior": "One-shot. Medium release",
+          "when": "11 hits, bars 10-134",
+          "bars": [10.0, 13.94, 17.98, 21.97, 25.96, 29.99, 33.98, 37.5, 122.0, 126.0, 134.01],
+          "carry": false
+        },
+        {
+          "pad": 6,
+          "note": 53,
+          "sample": "Outro",
+          "behavior": "One-shot. Very long release",
+          "when": "3 hits, bars 114-122",
+          "bars": [113.99, 118.0, 122.0],
+          "carry": false
+        },
+        {
+          "pad": 7,
+          "note": 54,
+          "sample": "Dialogue",
+          "behavior": "One-shot. Extra long release. 1:52 long: hold the pad for the first minute",
+          "when": "Bar 134. Rings into Untitled",
+          "bars": [133.5],
+          "carry": true
+        }
+      ],
+      "events": [
+        {
+          "bar": 10.0,
+          "label": "Sonar ping"
+        },
+        {
+          "bar": 113.99,
+          "label": "Outro"
+        },
+        {
+          "bar": 133.5,
+          "label": "Dialogue"
+        }
+      ],
+      "patterns": [
+        {
+          "hand": "AK",
+          "lane": "Akai keys (AK)",
+          "notes": [77, 80, 79, 75],
+          "times": 4,
+          "at": [[106.0, 114.0], [114.0, 122.0]],
+          "where": "Bars 106-113 (x2), 114-121 (x2)",
+          "rhythm": "Half notes, about 4 bars per pass.",
+          "id": "the-adelaide-0",
+          "name": "A: Akai keys (AK)",
+          "instrument": "Akai keys (AK)"
+        },
+        {
+          "hand": "LH",
+          "lane": "Left Hand",
+          "notes": [37, 36, 39, 41, 37, 36, 39, 43, 44, 43],
+          "times": 4,
+          "at": [[38.0, 53.88], [106.0, 121.88]],
+          "where": "Bars 38-53 (x2), 106-121 (x2)",
+          "rhythm": "Half notes, about 8 bars per pass.",
+          "id": "the-adelaide-1",
+          "name": "B: Left Hand",
+          "instrument": "Left Hand"
+        },
+        {
+          "hand": "RH",
+          "lane": "Right Hand Arp",
+          "notes": [77, 80, 79, 75],
+          "times": 4,
+          "at": [[54.0, 70.0]],
+          "where": "Bars 54-69 (x4)",
+          "rhythm": "Half notes, about 4 bars per pass.",
+          "id": "the-adelaide-2",
+          "name": "C: Right Hand Arp",
+          "instrument": "Right Hand Arp"
+        },
+        {
+          "hand": "RH",
+          "lane": "Right Hand Arp",
+          "notes": [85, 73],
+          "times": 4,
+          "at": [[127.0, 164.0]],
+          "where": "Bars 127-163 (x4)",
+          "rhythm": "Long notes, about 10 bars per pass.",
+          "id": "the-adelaide-3",
+          "name": "D: Right Hand Arp",
+          "instrument": "Right Hand Arp"
+        },
+        {
+          "hand": "LH",
+          "lane": "Left Hand Bass",
+          "notes": [
+            {
+              "n": 49,
+              "x": 4
+            },
+            {
+              "n": 48,
+              "x": 4
+            }
+          ],
+          "times": 8,
+          "at": [[70.0, 72.0], [74.0, 76.0], [78.0, 80.0], [82.0, 84.0]],
+          "where": "Bars 70-71 (x2), 74-75 (x2), 78-79 (x2), 82-83 (x2)",
+          "rhythm": "8th notes, about 1 bar per pass.",
+          "id": "the-adelaide-4",
+          "name": "E: Left Hand Bass",
+          "instrument": "Left Hand Bass"
+        },
+        {
+          "hand": "LH",
+          "lane": "Left Hand Bass",
+          "notes": [
+            {
+              "n": 51,
+              "x": 4
+            }
+          ],
+          "times": 4,
+          "at": [[72.0, 72.5], [76.0, 76.5], [80.0, 80.5], [84.0, 84.5]],
+          "where": "Bars 72-72, 76-76, 80-80, 84-84",
+          "rhythm": "8th notes.",
+          "id": "the-adelaide-5",
+          "name": "F: Left Hand Bass",
+          "instrument": "Left Hand Bass"
+        },
+        {
+          "hand": "LH",
+          "lane": "Left Hand Bass",
+          "notes": [
+            {
+              "n": 48,
+              "x": 4
+            }
+          ],
+          "times": 4,
+          "at": [[72.5, 73.0], [76.5, 77.0], [80.5, 81.0], [84.5, 85.0]],
+          "where": "Bars 72-72, 76-76, 80-80, 84-84",
+          "rhythm": "8th notes.",
+          "id": "the-adelaide-6",
+          "name": "G: Left Hand Bass",
+          "instrument": "Left Hand Bass"
+        },
+        {
+          "hand": "LH",
+          "lane": "Left Hand Bass",
+          "notes": [53, 48, 51, 48],
+          "times": 8,
+          "at": [[86.0, 91.38], [94.0, 95.5], [98.0, 99.5], [102.0, 103.5]],
+          "where": "Bars 86-91 (x2), 94-95 (x2), 98-99 (x2), 102-103 (x2)",
+          "rhythm": "8th notes, about 4 bars per pass.",
+          "id": "the-adelaide-7",
+          "name": "H: Left Hand Bass",
+          "instrument": "Left Hand Bass"
+        },
+        {
+          "hand": "LH",
+          "lane": "Left Hand Bass",
+          "notes": [
+            53,
+            {
+              "n": 48,
+              "x": 2
+            },
+            46,
+            51,
+            48
+          ],
+          "times": 8,
+          "at": [[91.38, 93.38], [95.5, 97.5], [99.5, 101.5], [103.5, 105.5]],
+          "where": "Bars 91-93 (x2), 95-97 (x2), 99-101 (x2), 103-105 (x2)",
+          "rhythm": "Quarter notes, about 1 bar per pass.",
+          "id": "the-adelaide-8",
+          "name": "I: Left Hand Bass",
+          "instrument": "Left Hand Bass"
+        }
+      ],
+      "roadmap": [
+        {
+          "bars": "10",
+          "pad": "Akai pad 5: Sonar ping"
+        },
+        {
+          "bars": "38-53",
+          "lh": "B x2 (Left Hand)"
+        },
+        {
+          "bars": "54-69",
+          "rh": "C x4 (Right Hand Arp)"
+        },
+        {
+          "bars": "70-71",
+          "lh": "E x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "72-72",
+          "lh": "F x1 (Left Hand Bass)"
+        },
+        {
+          "bars": "72-72",
+          "lh": "G x1 (Left Hand Bass)"
+        },
+        {
+          "bars": "74-75",
+          "lh": "E x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "76-76",
+          "lh": "F x1 (Left Hand Bass)"
+        },
+        {
+          "bars": "76-76",
+          "lh": "G x1 (Left Hand Bass)"
+        },
+        {
+          "bars": "78-79",
+          "lh": "E x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "80-80",
+          "lh": "F x1 (Left Hand Bass)"
+        },
+        {
+          "bars": "80-80",
+          "lh": "G x1 (Left Hand Bass)"
+        },
+        {
+          "bars": "82-83",
+          "lh": "E x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "84-84",
+          "lh": "F x1 (Left Hand Bass)"
+        },
+        {
+          "bars": "84-84",
+          "lh": "G x1 (Left Hand Bass)"
+        },
+        {
+          "bars": "86-91",
+          "lh": "H x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "91-93",
+          "lh": "I x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "94-95",
+          "lh": "H x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "95-97",
+          "lh": "I x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "98-99",
+          "lh": "H x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "99-101",
+          "lh": "I x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "102-103",
+          "lh": "H x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "103-105",
+          "lh": "I x2 (Left Hand Bass)"
+        },
+        {
+          "bars": "106-113",
+          "ak": "A x2 (Akai keys (AK))"
+        },
+        {
+          "bars": "106-121",
+          "lh": "B x2 (Left Hand)"
+        },
+        {
+          "bars": "114",
+          "pad": "Akai pad 6: Outro"
+        },
+        {
+          "bars": "114-121",
+          "ak": "A x2 (Akai keys (AK))"
+        },
+        {
+          "bars": "127-163",
+          "rh": "D x4 (Right Hand Arp)"
+        },
+        {
+          "bars": "134",
+          "pad": "Akai pad 7: Dialogue"
+        }
+      ]
     },
     {
       "id": "untitled",
@@ -393,7 +1278,313 @@
       "oldNumber": "6",
       "bpm": 115,
       "timeSig": "3/4",
-      "status": "not built"
+      "status": "built",
+      "inProgress": true,
+      "instruments": [
+        {
+          "slot": "LH",
+          "name": "Whiner",
+          "detail": ""
+        },
+        {
+          "slot": "AK",
+          "name": "Feedback",
+          "detail": "Akai keys"
+        },
+        {
+          "slot": "RH",
+          "name": "Piano",
+          "detail": ""
+        }
+      ],
+      "effects": [
+        "☐ Whiner: DDL-1 1 261 ms, DDL-1 2 391 ms",
+        "☐ Whiner: Thor delay 391 ms, Thor Rate 7.67 Hz",
+        "☐ Whiner: Scream 4 LFO 0.319 Hz",
+        "☐ Whiner: confirm CF-101 1, CF-101 2, PH-90 (70 BPM test)",
+        "☐ Feedback: Ripley sync time 261 ms, LFO 1 0.319 Hz",
+        "☐ Piano: Ripley sync time 391 ms, LFO 1 1.92 Hz"
+      ],
+      "barNote": "Bars count from bar 1 in the Recording Rig, in 3/4.",
+      "samples": [],
+      "events": [],
+      "patterns": [
+        {
+          "hand": "LH",
+          "lane": "Bass Alt",
+          "notes": [48, 55, 51, 53],
+          "times": 4,
+          "at": [[1.0, 24.99]],
+          "where": "Bars 1-24 (x4)",
+          "rhythm": "Long notes, about 6 bars per pass.",
+          "id": "untitled-0",
+          "name": "A: Bass Alt",
+          "instrument": "Bass Alt"
+        },
+        {
+          "hand": "RH",
+          "lane": "Guitar Pad",
+          "notes": [48, 55, 53],
+          "times": 4,
+          "at": [[25.0, 47.99]],
+          "where": "Bars 25-47 (x4)",
+          "rhythm": "Long notes, about 6 bars per pass.",
+          "id": "untitled-1",
+          "name": "B: Guitar Pad",
+          "instrument": "Guitar Pad"
+        },
+        {
+          "hand": "RH",
+          "lane": "Guitar Pad",
+          "notes": [
+            48,
+            55,
+            48,
+            {
+              "n": 51,
+              "x": 5
+            },
+            {
+              "n": 53,
+              "x": 5
+            }
+          ],
+          "times": 11,
+          "at": [[93.0, 139.46], [237.0, 252.0]],
+          "where": "Bars 93-139 (x8), 237-251 (x3)",
+          "rhythm": "Quarter notes, about 5 bars per pass.",
+          "id": "untitled-2",
+          "name": "C: Guitar Pad",
+          "instrument": "Guitar Pad"
+        },
+        {
+          "hand": "RH",
+          "lane": "Guitar Pad",
+          "notes": [48, 55, 48, 51],
+          "times": 2,
+          "at": [[139.46, 143.46], [229.0, 237.0]],
+          "where": "Bars 139-143, 229-236",
+          "rhythm": "Long notes.",
+          "id": "untitled-3",
+          "name": "D: Guitar Pad",
+          "instrument": "Guitar Pad"
+        },
+        {
+          "hand": "LH",
+          "lane": "Bass",
+          "notes": [
+            48,
+            55,
+            48,
+            {
+              "n": 51,
+              "x": 5
+            },
+            {
+              "n": 53,
+              "x": 5
+            }
+          ],
+          "times": 4,
+          "at": [[49.0, 69.0]],
+          "where": "Bars 49-68 (x4)",
+          "rhythm": "8th notes, about 5 bars per pass.",
+          "id": "untitled-4",
+          "name": "E: Bass",
+          "instrument": "Bass"
+        },
+        {
+          "hand": "LH",
+          "lane": "Bass",
+          "notes": [
+            {
+              "n": 48,
+              "x": 3
+            },
+            {
+              "n": 55,
+              "x": 3
+            },
+            56,
+            51,
+            53
+          ],
+          "times": 8,
+          "at": [[69.0, 93.0], [253.0, 277.0]],
+          "where": "Bars 69-92 (x4), 253-276 (x4)",
+          "rhythm": "Half notes, about 6 bars per pass.",
+          "id": "untitled-5",
+          "name": "F: Bass",
+          "instrument": "Bass"
+        },
+        {
+          "hand": "LH",
+          "lane": "Bass",
+          "notes": [
+            {
+              "n": 48,
+              "x": 65
+            }
+          ],
+          "times": 1,
+          "at": [[277.0, 315.08]],
+          "where": "Bars 277-315",
+          "rhythm": "8th notes.",
+          "id": "untitled-6",
+          "name": "G: Bass",
+          "instrument": "Bass"
+        },
+        {
+          "hand": "RH",
+          "lane": "RH Piano",
+          "notes": [53, 48, 55, 48, 51],
+          "times": 2,
+          "at": [[143.46, 153.46]],
+          "where": "Bars 143-153 (x2)",
+          "rhythm": "Long notes, about 5 bars per pass.",
+          "id": "untitled-7",
+          "name": "H: RH Piano",
+          "instrument": "RH Piano"
+        },
+        {
+          "hand": "RH",
+          "lane": "RH Piano",
+          "notes": [
+            {
+              "n": 48,
+              "x": 2
+            },
+            51,
+            {
+              "n": 50,
+              "x": 2
+            },
+            53,
+            58,
+            55,
+            53,
+            55
+          ],
+          "times": 3,
+          "at": [[172.99, 197.0]],
+          "where": "Bars 172-196 (x3)",
+          "rhythm": "Long notes, about 8 bars per pass.",
+          "id": "untitled-8",
+          "name": "I: RH Piano",
+          "instrument": "RH Piano"
+        },
+        {
+          "hand": "RH",
+          "lane": "RH Piano",
+          "notes": [
+            {
+              "n": 48,
+              "x": 2
+            },
+            {
+              "n": 55,
+              "x": 2
+            },
+            {
+              "n": 53,
+              "x": 2
+            },
+            {
+              "n": 56,
+              "x": 2
+            },
+            {
+              "n": 51,
+              "x": 2
+            },
+            {
+              "n": 50,
+              "x": 2
+            },
+            {
+              "n": 46,
+              "x": 2
+            }
+          ],
+          "times": 4,
+          "at": [[196.9, 227.9]],
+          "where": "Bars 196-227 (x4)",
+          "rhythm": "16th notes, about 7 bars per pass.",
+          "id": "untitled-9",
+          "name": "J: RH Piano",
+          "instrument": "RH Piano"
+        },
+        {
+          "hand": "LH",
+          "lane": "LH Piano",
+          "notes": [51, 46, 41, 43, 39, 46, 41, 48],
+          "times": 2,
+          "at": [[172.99, 188.99]],
+          "where": "Bars 172-188 (x2)",
+          "rhythm": "Long notes, about 8 bars per pass.",
+          "id": "untitled-10",
+          "name": "K: LH Piano",
+          "instrument": "LH Piano"
+        }
+      ],
+      "roadmap": [
+        {
+          "bars": "1-24",
+          "lh": "A x4 (Bass Alt)"
+        },
+        {
+          "bars": "25-47",
+          "rh": "B x4 (Guitar Pad)"
+        },
+        {
+          "bars": "49-68",
+          "lh": "E x4 (Bass)"
+        },
+        {
+          "bars": "69-92",
+          "lh": "F x4 (Bass)"
+        },
+        {
+          "bars": "93-139",
+          "rh": "C x8 (Guitar Pad)"
+        },
+        {
+          "bars": "139-143",
+          "rh": "D x1 (Guitar Pad)"
+        },
+        {
+          "bars": "143-153",
+          "rh": "H x2 (RH Piano)"
+        },
+        {
+          "bars": "172-196",
+          "rh": "I x3 (RH Piano)"
+        },
+        {
+          "bars": "172-188",
+          "lh": "K x2 (LH Piano)"
+        },
+        {
+          "bars": "196-227",
+          "rh": "J x4 (RH Piano)"
+        },
+        {
+          "bars": "229-236",
+          "rh": "D x1 (Guitar Pad)"
+        },
+        {
+          "bars": "237-251",
+          "rh": "C x3 (Guitar Pad)"
+        },
+        {
+          "bars": "253-276",
+          "lh": "F x4 (Bass)"
+        },
+        {
+          "bars": "277-315",
+          "lh": "G x1 (Bass)"
+        }
+      ]
     }
   ]
 }
