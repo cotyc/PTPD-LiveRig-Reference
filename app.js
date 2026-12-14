@@ -194,11 +194,13 @@ function fallingSVG(pass) {
   }
   const used = new Set(notes.map(x => x[2]));
   whites.forEach((n, i) => {
-    s += `<rect x="${LBL + i * W}" y="${FALL}" width="${W}" height="${KH}" fill="${used.has(n) ? color : '#fff'}" stroke="#000"/>`;
+    s += `<rect x="${LBL + i * W}" y="${FALL}" width="${W}" height="${KH}" fill="#fff" stroke="#000"/>`;
+    if (used.has(n)) s += `<rect x="${LBL + i * W}" y="${FALL}" width="${W}" height="${KH}" fill="${color}" fill-opacity=".75" stroke="#000"/>`;
     s += `<text x="${LBL + i * W + W / 2}" y="${FALL + KH - 8}" font-size="12" font-weight="700" text-anchor="middle" fill="#000">${noteName(n)}</text>`;
   });
   for (let n = lo; n <= hi; n++) if (isBlack(n))
-    s += `<rect x="${xOf(n)}" y="${FALL}" width="${wOf(n)}" height="${KH * 0.6}" fill="${used.has(n) ? color : '#111'}" stroke="#000"/>`;
+    s += `<rect x="${xOf(n)}" y="${FALL}" width="${wOf(n)}" height="${KH * 0.6}" fill="#111" stroke="#000"/>` +
+      (used.has(n) ? `<rect x="${xOf(n)}" y="${FALL}" width="${wOf(n)}" height="${KH * 0.6}" fill="${color}" fill-opacity=".75" stroke="#000"/>` : '');
   return s + '</svg>';
 }
 
@@ -308,10 +310,15 @@ function drawPlayer() {
     }
   }
   whites.forEach((n, i) => {
-    g.fillStyle = active.get(n) || '#fff'; g.fillRect(LBL + i * kw, FALL, kw, KH); g.strokeStyle = '#000'; g.strokeRect(LBL + i * kw, FALL, kw, KH);
+    g.fillStyle = '#fff'; g.fillRect(LBL + i * kw, FALL, kw, KH);
+    if (active.has(n)) { g.globalAlpha = 0.75; g.fillStyle = active.get(n); g.fillRect(LBL + i * kw, FALL, kw, KH); g.globalAlpha = 1; }
+    g.strokeStyle = '#000'; g.strokeRect(LBL + i * kw, FALL, kw, KH);
     if (n % 12 === 0) { g.fillStyle = '#000'; g.textAlign = 'center'; g.font = 'bold 11px system-ui'; g.fillText(noteName(n), LBL + i * kw + kw / 2, Hc - 6); g.textAlign = 'right'; g.font = '11px system-ui'; }
   });
-  for (let n = lo; n <= hi; n++) if (isBlack(n)) { g.fillStyle = active.get(n) || '#111'; g.fillRect(xOf(n), FALL, wOf(n), KH * 0.6); }
+  for (let n = lo; n <= hi; n++) if (isBlack(n)) {
+    g.fillStyle = '#111'; g.fillRect(xOf(n), FALL, wOf(n), KH * 0.6);
+    if (active.has(n)) { g.globalAlpha = 0.75; g.fillStyle = active.get(n); g.fillRect(xOf(n), FALL, wOf(n), KH * 0.6); g.globalAlpha = 1; }
+  }
   const bar = Math.floor(t / bpb) + 1;
   el.querySelector('.pbar').textContent = `Bar ${bar}`;
   el.querySelector('.pfill').style.width = `${Math.min(100, t / (tl.bars * bpb) * 100)}%`;
