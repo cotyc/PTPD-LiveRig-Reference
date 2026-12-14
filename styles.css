@@ -137,3 +137,21 @@ ul.fx { list-style: none; padding: 0; } ul.fx li { font-size: 19px; } ul.fx li.d
 .road .lh, .road .rh, .road .ak, .road .padrow { line-height: 1.3; }
 .opad.on span { font-size: 11px; overflow-wrap: normal; word-break: normal; }
 @media (orientation: landscape) { .cols.wideleft { grid-template-columns: 1.5fr 1fr; } }
+
+/* falling-notes pattern view */
+.fall { display: block; height: calc(100dvh - 44px - 104px); width: auto; max-width: 100%; margin: 0 auto; background: #0d0d0d; border-radius: 6px; }
+.playbtn { font-size: 15px; font-weight: 700; color: #000; background: var(--accent); border-radius: 18px; padding: 4px 12px; margin: 4px 0; vertical-align: middle; }
+h2 .playbtn { margin-left: 10px; }
+/* play-along slide */
+.card.play { display: flex; flex-direction: column; padding-top: 6px; padding-bottom: 6px; }
+.pcanvas { flex: 1; width: 100%; min-height: 0; border-radius: 6px; }
+.pctl { display: flex; align-items: center; gap: 10px; height: 54px; }
+.pp { width: 44px; height: 40px; border-radius: 8px; background: var(--accent); color: #000; font-size: 18px; font-weight: 800; }
+.pbar { width: 64px; font-size: 15px; color: var(--dim); }
+.pspeed { border: 2px solid var(--line); border-radius: 8px; padding: 4px 8px; font-size: 15px; }
+.ptrack { position: relative; flex: 1; height: 8px; background: #333; border-radius: 4px; margin-top: 18px; margin-bottom: 18px; }
+.pfill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; }
+.marks { position: absolute; inset: 0; }
+.mark { position: absolute; transform: translateX(-50%); font-size: 11px; font-weight: 700; padding: 1px 4px; border-radius: 4px; background: #1fb8a2; color: #000; min-width: 20px; }
+.mark.r0 { top: -19px; } .mark.r1 { top: 10px; }
+.mark.padmark { background: #ffd54f; }

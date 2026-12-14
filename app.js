@@ -132,22 +132,210 @@ function songCard(s, total, prev, next) {
 
 function roadCard(s) {
   const rows = s.roadmap.map(r => `<tr><td>${esc(r.bars)}</td><td>${r.ak ? `<div class="ak">AK ${esc(r.ak)}</div>` : ''}${r.lh ? `<div class="lh">LH ${esc(r.lh)}</div>` : ''}${r.rh ? `<div class="rh">RH ${esc(r.rh)}</div>` : ''}${r.pad ? `<div class="padrow">${esc(r.pad)}</div>` : ''}</td></tr>`).join('');
-  return card(`<h2>Road map</h2><div class="kicker">${esc(s.barNote)}</div>
+  return card(`<h2>Road map <button class="playbtn" data-play="${s._i}" data-bar="1">▶ Play along</button></h2><div class="kicker">${esc(s.barNote)}</div>
     ${timeline(s.tl, null, { laneH: 34, h: 104, events: s.events })}${laneKey(s.tl)}
     <table class="road"><tr><td>Bars</td><td>Play</td></tr>${rows}</table>`);
 }
 
-function patternCard(p, s) {
+// ---------- falling notes (keys along the bottom, notes sit above their key) ----------
+function keyRange(ns, pad = 1) {
+  let lo = Math.min(...ns), hi = Math.max(...ns);
+  for (let i = 0; i < pad; i++) { lo--; if (isBlack(lo)) lo--; hi++; if (isBlack(hi)) hi++; }
+  if (isBlack(lo)) lo--; if (isBlack(hi)) hi++;
+  const whites = []; for (let n = lo; n <= hi; n++) if (!isBlack(n)) whites.push(n);
+  return { lo, hi, whites };
+}
+// one pass of a pattern, with real timing, taken from the song timeline
+function patternPass(p, s) {
+  const tl = s.tl; if (!tl || !p.at?.length) return null;
+  const lanes = tl.lanes.filter(l => l.lane !== 'pad');
+  const lane = lanes.find(l => l.label === p.lane) ||
+    lanes.find(l => p.hand === 'AK' ? l.lane === 'ak' : l.label.includes(`(${p.hand})`)) ||
+    lanes.find(l => l.label.startsWith(p.hand));
+  if (!lane) return null;
+  const count = p.notes.reduce((t, x) => t + (typeof x === 'number' ? 1 : x.x), 0);
+  const startBeat = (p.at[0][0] - 1) * tl.beatsPerBar - 0.01;
+  const i0 = lane.notes.findIndex(x => x[0] >= startBeat);
+  if (i0 < 0) return null;
+  const notes = p.chord ? lane.notes.filter(x => Math.abs(x[0] - lane.notes[i0][0]) < 0.3) : lane.notes.slice(i0, i0 + count);
+  const t0 = notes[0][0];
+  return { notes: notes.map(([b, d, n]) => [b - t0, d, n]), color: lane.color || LANE_COLORS[lane.lane], bpb: tl.beatsPerBar, bar0: t0 / tl.beatsPerBar + 1 };
+}
+function fallingSVG(pass) {
+  const { notes, color, bpb } = pass;
+  const { whites, lo, hi } = keyRange(notes.map(x => x[2]));
+  const W = 36, KH = 64, LBL = 34;
+  const width = whites.length * W + LBL;
+  const xOf = n => LBL + (isBlack(n) ? whites.indexOf(n - 1) * W + W * 0.68 : whites.indexOf(n) * W);
+  const wOf = n => isBlack(n) ? W * 0.64 : W;
+  // merge hammered repeats of one key into a single block labeled "C1 x24"
+  const blocks = [];
+  for (const [b, d, n] of [...notes].sort((p, q) => p[0] - q[0])) {
+    const last = blocks.findLast?.(k => k.n === n) || [...blocks].reverse().find(k => k.n === n);
+    if (last && last === blocks[blocks.length - 1] && b - (last.b + last.d) < 1) { last.d = b + d - last.b; last.x++; }
+    else blocks.push({ b, d, n, x: 1 });
+  }
+  const len = Math.max(...blocks.map(k => k.b + k.d));
+  const beats = Math.max(bpb, Math.ceil(len / bpb) * bpb);
+  const gaps = blocks.slice(1).map((k, i) => k.b - blocks[i].b).filter(g => g > 0.05);
+  const ppb = Math.min(30, Math.max(230 / beats, gaps.length ? 16 / Math.min(...gaps) : 0));
+  const FALL = Math.round(beats * ppb);
+  let s = `<svg class="fall" viewBox="0 0 ${width} ${FALL + KH}" xmlns="http://www.w3.org/2000/svg">`;
+  for (let b = 0; b <= beats; b += bpb) {
+    const y = FALL - b * ppb;
+    s += `<line x1="${LBL}" x2="${width}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.18)" stroke-width="1"/>`;
+    if (b < beats) s += `<text x="${LBL - 4}" y="${y - 3}" font-size="12" fill="#999" text-anchor="end">${Math.round(pass.bar0 + b / bpb)}</text>`;
+  }
+  for (const { b, d, n, x: reps } of blocks) {
+    const y1 = FALL - b * ppb, h = Math.max(d * ppb - 2, 15), x = xOf(n) + 2, w = wOf(n) - 4;
+    s += `<rect x="${x}" y="${y1 - h}" width="${w}" height="${h}" rx="3" fill="${color}" stroke="#000" stroke-width="1"/>`;
+    s += `<text x="${x + w / 2}" y="${y1 - 5}" font-size="${isBlack(n) ? 10 : 12}" font-weight="700" text-anchor="middle" fill="#000">${noteName(n)}</text>`;
+    if (reps > 1) s += `<text x="${x + w / 2}" y="${y1 - 19}" font-size="12" font-weight="800" text-anchor="middle" fill="#000">×${reps}</text>`;
+  }
+  const used = new Set(notes.map(x => x[2]));
+  whites.forEach((n, i) => {
+    s += `<rect x="${LBL + i * W}" y="${FALL}" width="${W}" height="${KH}" fill="${used.has(n) ? color : '#fff'}" stroke="#000"/>`;
+    s += `<text x="${LBL + i * W + W / 2}" y="${FALL + KH - 8}" font-size="12" font-weight="700" text-anchor="middle" fill="#000">${noteName(n)}</text>`;
+  });
+  for (let n = lo; n <= hi; n++) if (isBlack(n))
+    s += `<rect x="${xOf(n)}" y="${FALL}" width="${wOf(n)}" height="${KH * 0.6}" fill="${used.has(n) ? color : '#111'}" stroke="#000"/>`;
+  return s + '</svg>';
+}
+
+function patternCard(p, s, songIdx) {
+  const pass = patternPass(p, s);
   const steps = p.notes.map(x => typeof x === 'number' ? { n: x, x: 1 } : x);
-  const chips = steps.map((st, i) => `<span class="chip">${p.chord ? '' : `<b>${i+1}</b>`}${noteName(st.n)} <small>${st.n}</small>${st.x > 1 ? ` ×${st.x}` : ''}</span>`).join('');
-  return card(`${timeline(s.tl, p.at, { events: s.events })}
+  const graphic = pass ? fallingSVG(pass) : keyboard(steps, p.chord);
+  return card(`${timeline(s.tl, p.at, { events: s.events, h: 46 })}
     <div class="cols pat">
-      <div>${keyboard(steps, p.chord)}<div class="seq">${chips}</div></div>
+      <div>${graphic}</div>
       <div><div class="kicker"><span class="tag ${p.hand}">${p.hand}</span> ${conf(p.instrument)}</div>
         <h2>${esc(p.name)} <span class="times">× ${p.times}</span></h2>
+        <button class="playbtn" data-play="${songIdx}" data-bar="${p.at?.[0]?.[0] || 1}">▶ Play from bar ${Math.floor(p.at?.[0]?.[0] || 1)}</button>
         <h3>Rhythm</h3><p>${esc(p.rhythm)}</p>
         <h3>Where</h3><p>${esc(p.where)}</p></div>
     </div>`);
+}
+
+// ---------- play-along slide: the whole song scrolls at tempo ----------
+function chapters(s) {
+  const out = [];
+  (s.patterns || []).forEach(p => (p.at || []).forEach(([a]) =>
+    out.push({ bar: a, label: (p.name.includes(':') ? p.name.split(':')[0] : p.name.split(' ')[0]).slice(0, 5), hand: p.hand })));
+  (s.events || []).forEach(e => out.push({ bar: e.bar, label: e.label.slice(0, 4), pad: true }));
+  out.sort((a, b) => a.bar - b.bar);
+  return out.filter((c, i) => c.pad || !out.slice(0, i).some(o => !o.pad && o.label === c.label && c.bar - o.bar < 12 && o.hand === c.hand));
+}
+function playCard(s, songIdx) {
+  const tl = s.tl; if (!tl) return '';
+  const total = tl.bars, ch = chapters(s);
+  let row = 0, lastPct = -99;
+  const marks = ch.map(c => {
+    const pct = (c.bar - 1) / total * 100;
+    row = pct - lastPct < 4 ? (row + 1) % 2 : 0; lastPct = pct;
+    return `<button class="mark ${c.pad ? 'padmark' : ''} r${row}" style="left:${pct}%" data-seek="${c.bar}">${esc(c.label)}</button>`;
+  }).join('');
+  return `<section class="card play" data-song="${songIdx}">
+    <canvas class="pcanvas"></canvas>
+    <div class="pctl">
+      <button class="pp" aria-label="Play or pause">▶</button>
+      <span class="pbar">Bar 1</span>
+      <div class="ptrack"><div class="pfill"></div><div class="marks">${marks}</div></div>
+      <button class="pspeed">100%</button>
+    </div></section>`;
+}
+
+const player = { el: null, s: null, beat: 0, playing: false, speed: 1, last: 0, wake: null };
+function playerBind(cardEl, s) {
+  if (player.el === cardEl) return;
+  playerStop();
+  player.el = cardEl; player.s = s; player.beat = player.beat || 0;
+  drawPlayer();
+}
+function playerSeek(bar) { player.beat = (bar - 1) * player.s.tl.beatsPerBar; drawPlayer(); }
+function playerStart() {
+  player.playing = true; player.last = performance.now();
+  player.el.querySelector('.pp').textContent = '❚❚';
+  navigator.wakeLock?.request('screen').then(w => player.wake = w).catch(() => {});
+  requestAnimationFrame(tick);
+}
+function playerStop() {
+  player.playing = false;
+  if (player.el) player.el.querySelector('.pp').textContent = '▶';
+  player.wake?.release?.(); player.wake = null;
+}
+function tick(now) {
+  if (!player.playing) return;
+  const dt = (now - player.last) / 1000; player.last = now;
+  player.beat += dt * player.s.bpm / 60 * player.speed;
+  const end = player.s.tl.bars * player.s.tl.beatsPerBar;
+  if (player.beat >= end) { player.beat = end; playerStop(); }
+  drawPlayer();
+  if (player.playing) requestAnimationFrame(tick);
+}
+function drawPlayer() {
+  const el = player.el, s = player.s, tl = s.tl; if (!el) return;
+  const cv = el.querySelector('canvas'), dpr = window.devicePixelRatio || 1;
+  const Wc = cv.clientWidth, Hc = cv.clientHeight;
+  if (cv.width !== Math.round(Wc * dpr)) { cv.width = Math.round(Wc * dpr); cv.height = Math.round(Hc * dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = '#0d0d0d'; g.fillRect(0, 0, Wc, Hc);
+  const lanes = tl.lanes.filter(l => l.lane !== 'pad');
+  if (!el._range) el._range = keyRange(lanes.flatMap(l => l.notes.map(x => x[2])), 0);
+  const { lo, hi, whites } = el._range;
+  const LBL = 30, KH = Math.min(70, Hc * 0.24), FALL = Hc - KH, kw = (Wc - LBL) / whites.length;
+  const xOf = n => LBL + (isBlack(n) ? whites.indexOf(n - 1) * kw + kw * 0.68 : whites.indexOf(n) * kw);
+  const wOf = n => isBlack(n) ? kw * 0.64 : kw;
+  const bpb = tl.beatsPerBar, LA = bpb * 6, ppb = FALL / LA, t = player.beat;
+  const yOf = b => FALL - (b - t) * ppb;
+  g.font = '11px system-ui'; g.textAlign = 'right';
+  for (let bar = Math.floor(t / bpb); bar * bpb <= t + LA; bar++) {
+    const y = yOf(bar * bpb); g.strokeStyle = 'rgba(255,255,255,.15)'; g.beginPath(); g.moveTo(LBL, y); g.lineTo(Wc, y); g.stroke();
+    g.fillStyle = '#888'; g.fillText(bar + 1, LBL - 4, y - 2);
+  }
+  (s.events || []).forEach(e => { const y = yOf((e.bar - 1) * bpb); if (y > 0 && y < FALL) {
+    g.fillStyle = '#ffd54f'; g.fillRect(LBL, y - 1, Wc - LBL, 2); g.textAlign = 'left'; g.font = 'bold 13px system-ui';
+    g.fillText(e.label, LBL + 4, y - 4); g.textAlign = 'right'; g.font = '11px system-ui'; } });
+  const active = new Map();
+  for (const l of lanes) {
+    const col = l.color || LANE_COLORS[l.lane];
+    for (const [b, d, n] of l.notes) {
+      if (b > t + LA || b + d < t - 0.01) continue;
+      if (b <= t && t < b + d) active.set(n, col);
+      const y1 = Math.min(yOf(b), FALL), y0 = yOf(b + d), x = xOf(n) + 1.5, w = wOf(n) - 3, h = Math.max(y1 - y0 - 2, 4);
+      g.fillStyle = col; g.fillRect(x, y1 - h, w, h); g.strokeStyle = '#000'; g.strokeRect(x, y1 - h, w, h);
+      if (h > 14 && w > 16) { g.fillStyle = '#000'; g.textAlign = 'center'; g.font = 'bold 11px system-ui'; g.fillText(noteName(n), x + w / 2, y1 - 4); g.textAlign = 'right'; g.font = '11px system-ui'; }
+    }
+  }
+  whites.forEach((n, i) => {
+    g.fillStyle = active.get(n) || '#fff'; g.fillRect(LBL + i * kw, FALL, kw, KH); g.strokeStyle = '#000'; g.strokeRect(LBL + i * kw, FALL, kw, KH);
+    if (n % 12 === 0) { g.fillStyle = '#000'; g.textAlign = 'center'; g.font = 'bold 11px system-ui'; g.fillText(noteName(n), LBL + i * kw + kw / 2, Hc - 6); g.textAlign = 'right'; g.font = '11px system-ui'; }
+  });
+  for (let n = lo; n <= hi; n++) if (isBlack(n)) { g.fillStyle = active.get(n) || '#111'; g.fillRect(xOf(n), FALL, wOf(n), KH * 0.6); }
+  const bar = Math.floor(t / bpb) + 1;
+  el.querySelector('.pbar').textContent = `Bar ${bar}`;
+  el.querySelector('.pfill').style.width = `${Math.min(100, t / (tl.bars * bpb) * 100)}%`;
+}
+function wirePlayers(data) {
+  const main = document.getElementById('songs');
+  main.addEventListener('click', e => {
+    const pb = e.target.closest('[data-play]');
+    if (pb) {
+      const row = main.children[+pb.dataset.play + 1], pc = row.querySelector('.card.play'), s = data.songs[+pb.dataset.play];
+      row.scrollLeft = pc.offsetLeft; playerBind(pc, s); playerSeek(+pb.dataset.bar); return;
+    }
+    const card = e.target.closest('.card.play'); if (!card) return;
+    const s = data.songs[+card.dataset.song]; playerBind(card, s);
+    if (e.target.closest('.pp')) { player.playing ? playerStop() : playerStart(); }
+    else if (e.target.closest('[data-seek]')) playerSeek(+e.target.closest('[data-seek]').dataset.seek);
+    else if (e.target.closest('.pspeed')) {
+      const sp = [1, 0.75, 0.5]; player.speed = sp[(sp.indexOf(player.speed) + 1) % sp.length];
+      e.target.textContent = `${Math.round(player.speed * 100)}%`;
+    } else if (e.target.closest('.ptrack')) {
+      const r = card.querySelector('.ptrack').getBoundingClientRect();
+      playerSeek(1 + (e.clientX - r.left) / r.width * s.tl.bars);
+    }
+  });
 }
 
 function instrumentCard(s, rig) {
@@ -204,7 +392,8 @@ function render(data) {
   data.songs.forEach((s, i) => {
     const prev = data.songs[i - 1], next = data.songs[i + 1];
     let cards = songCard(s, total, prev, next);
-    cards += roadCard(s) + s.patterns.map(p => patternCard(p, s)).join('') + instrumentCard(s, data.rig) + samplesCard(s, data.rig) + effectsCard(s) + changeCard(s, next);
+    s._i = i;
+    cards += roadCard(s) + playCard(s, i) + s.patterns.map(p => patternCard(p, s, i)).join('') + instrumentCard(s, data.rig) + samplesCard(s, data.rig) + effectsCard(s) + changeCard(s, next);
     html += `<div class="song" data-i="${i + 1}">${cards}</div>`;
   });
   main.innerHTML = html;
@@ -214,6 +403,7 @@ function render(data) {
   menu.onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return;
     main.children[+b.dataset.go].scrollIntoView(); menu.hidden = true; };
   document.getElementById('menuBtn').onclick = () => { menu.hidden = !menu.hidden; };
+  wirePlayers(data);
   main.addEventListener('scroll', updateTitle, { passive: true });
   [...main.children].forEach(el => el.addEventListener('scroll', updateTitle, { passive: true }));
   updateTitle();
@@ -227,6 +417,9 @@ function updateTitle() {
   const s = state.songs[i];
   document.getElementById('songName').textContent = i === 0 ? 'Pads' : `${s.set}. ${s.name}`;
   document.getElementById('cardPos').textContent = `${c}/${row.children.length}`;
+  const here = row.children[c - 1];
+  if (player.el && player.el !== here) { playerStop(); }
+  if (here?.classList.contains('play') && player.el !== here) { player.beat = 0; playerBind(here, state.songs[i]); }
 }
 
 fetch('songs.json', { cache: 'no-cache' })
@@ -238,3 +431,5 @@ fetch('songs.json', { cache: 'no-cache' })
   .catch(err => { document.getElementById('songName').textContent = 'Could not load songs.json'; console.error(err); });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+window.addEventListener('resize', () => drawPlayer());
