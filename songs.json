@@ -110,7 +110,7 @@
       "roadmap": [
         {
           "bars": "1-64",
-          "ak": "Heart Organ intro x8"
+          "ak": "Organ intro x8"
         },
         {
           "bars": "65-80",
@@ -149,7 +149,7 @@
         },
         {
           "bars": "251-315",
-          "ak": "Heart Organ outro"
+          "ak": "Organ outro"
         },
         {
           "bars": "298-339",
@@ -165,8 +165,9 @@
           "rhythm": "Long tones, 8 bars per pass: C3 held about 4 bars, D3 2 bars, D#3 1 bar, G3 1 bar.",
           "times": 16,
           "where": "Intro bars 1-64. Outro from bar 251: first C3 held about 12 bars, then the figure.",
-          "instrument": "Heart Organ (Akai keys)",
-          "at": [[1, 65], [251.25, 316]]
+          "instrument": "01 - Organ",
+          "at": [[1, 65], [251.25, 316]],
+          "lane": "01 - Organ"
         },
         {
           "id": "lh-a",
@@ -176,8 +177,9 @@
           "rhythm": "8 bars per pass.",
           "times": 2,
           "where": "Bars 65-80. Then one pickup C2 at bar 81.",
-          "instrument": "Gritty Warbler",
-          "at": [[65, 81]]
+          "instrument": "Warbler",
+          "at": [[65, 81]],
+          "lane": "Warbler"
         },
         {
           "id": "lh-b",
@@ -187,8 +189,9 @@
           "rhythm": "One figure per phrase.",
           "times": 6,
           "where": "Bars 85-132. Passes at bars 98 and 106 play G2 (55) in place of F2.",
-          "instrument": "Gritty Warbler",
-          "at": [[85, 93], [93, 98], [98, 106], [106, 114], [117, 125], [125, 133]]
+          "instrument": "Warbler",
+          "at": [[85, 93], [93, 98], [98, 106], [106, 114], [117, 125], [125, 133]],
+          "lane": "Warbler"
         },
         {
           "id": "rh-phrase",
@@ -198,8 +201,9 @@
           "rhythm": "Bar 101: falling G3 D#3 D3 C3. Bars 109-112: G3 D#3, then G3 D#3 D3 C3 D3 D#3.",
           "times": 2,
           "where": "Over LH B, bars 101 and 109-112.",
-          "instrument": "Dissonant Warbler",
-          "at": [[101, 104], [109, 113]]
+          "instrument": "Dissonance",
+          "at": [[101, 104], [109, 113]],
+          "lane": "Dissonance"
         },
         {
           "id": "lh-c",
@@ -220,8 +224,9 @@
           "rhythm": "Hammer C1 for about 3 bars, then the 6-note fill. 4 bars per pass.",
           "times": 14,
           "where": "Three blocks: bars 133-155 (x4), 156-187 (x6), 188-205 (x4).",
-          "instrument": "Gritty Warbler",
-          "at": [[133, 137], [137, 141], [141, 145], [145, 149], [157, 161], [161, 165], [165, 169], [169, 173], [173, 177], [177, 181], [189, 193], [193, 197], [197, 201], [201, 205]]
+          "instrument": "Warbler",
+          "at": [[133, 137], [137, 141], [141, 145], [145, 149], [157, 161], [161, 165], [165, 169], [169, 173], [173, 177], [177, 181], [189, 193], [193, 197], [197, 201], [201, 205]],
+          "lane": "Warbler"
         },
         {
           "id": "rh-stabs",
@@ -232,8 +237,9 @@
           "rhythm": "Chord C3+D3+D#3+G3. Bar 1: hit on 1. Bar 3: 1 & 2 3. Bar 4: 1. Twice per block.",
           "times": 2,
           "where": "Over LH C, bars 157-164 and 189-196.",
-          "instrument": "Dissonant Warbler",
-          "at": [[157, 165], [189, 197]]
+          "instrument": "Dissonance",
+          "at": [[157, 165], [189, 197]],
+          "lane": "Dissonance"
         },
         {
           "id": "lh-d",
@@ -243,8 +249,9 @@
           "rhythm": "8 bars per pass. First pass skips the opening F2.",
           "times": 4,
           "where": "Bars 205-236. Ends on C2, C2.",
-          "instrument": "Gritty Warbler",
-          "at": [[205, 213], [213, 221], [221, 229], [229, 237]]
+          "instrument": "Warbler",
+          "at": [[205, 213], [213, 221], [221, 229], [229, 237]],
+          "lane": "Warbler"
         },
         {
           "id": "lh-e",
@@ -262,25 +269,26 @@
           "rhythm": "Fast roll on C1 between the turnaround notes.",
           "times": 4,
           "where": "Bars 239-251. Taper to one held C1.",
-          "instrument": "Gritty Warbler",
-          "at": [[239, 252]]
+          "instrument": "Warbler",
+          "at": [[239, 252]],
+          "lane": "Warbler"
         }
       ],
       "instruments": [
         {
           "slot": "AK",
-          "name": "Heart Organ",
-          "detail": "Akai keys, from 00 - Transitions. Intro and outro"
+          "name": "01 - Organ",
+          "detail": "Akai keys, from 00 Transitions"
         },
         {
           "slot": "LH",
-          "name": "Gritty Warbler",
-          "detail": "Processed Pianos 'Gritty Warbler' through a high-gain Softube amp"
+          "name": "Warbler",
+          "detail": ""
         },
         {
           "slot": "RH",
-          "name": "Dissonant Warbler",
-          "detail": "RH phrase and chord stabs"
+          "name": "Dissonance",
+          "detail": ""
         }
       ],
       "samples": [
@@ -295,8 +303,8 @@
         }
       ],
       "effects": [
-        "✓ Gritty Warbler: LFO 1 2.33 Hz, LFO 2 4.67 Hz",
-        "✓ Dissonant Warbler: LFO 1 2.33 Hz, LFO 2 4.67 Hz"
+        "✓ Warbler: LFO 1 2.33 Hz, LFO 2 4.67 Hz",
+        "✓ Dissonance: LFO 1 2.33 Hz, LFO 2 4.67 Hz"
       ],
       "exportOffset": 425,
       "events": [
@@ -318,19 +326,14 @@
       "status": "built",
       "instruments": [
         {
+          "slot": "LH",
+          "name": "Dist Bass",
+          "detail": ""
+        },
+        {
           "slot": "RH",
           "name": "Dissonance",
-          "detail": "Plays two octaves up (C4-G#5)"
-        },
-        {
-          "slot": "LH",
-          "name": "LH Bass",
-          "detail": "to confirm"
-        },
-        {
-          "slot": "RH",
-          "name": "RH Glitch",
-          "detail": "Plays one octave up. to confirm"
+          "detail": ""
         }
       ],
       "effects": [
@@ -369,32 +372,8 @@
       ],
       "patterns": [
         {
-          "hand": "RH",
-          "lane": "RH Dissonant",
-          "notes": [84, 86, 84, 86, 84, 91, 84, 91],
-          "times": 4,
-          "at": [[1.0, 9.0], [19.67, 27.67], [62.33, 70.33], [81.0, 89.0]],
-          "where": "Bars 1-8, 19-27, 62-70, 81-88",
-          "rhythm": "Long notes.",
-          "id": "the-road-0",
-          "name": "A: RH Dissonant",
-          "instrument": "RH Dissonant"
-        },
-        {
-          "hand": "RH",
-          "lane": "RH Dissonant",
-          "notes": [92, 84, 83, 91, 87, 80, 79, 86, 80, 84, 87, 80, 84, 86],
-          "times": 2,
-          "at": [[141.67, 171.67]],
-          "where": "Bars 141-171 (x2)",
-          "rhythm": "Long notes, about 15 bars per pass.",
-          "id": "the-road-1",
-          "name": "B: RH Dissonant",
-          "instrument": "RH Dissonant"
-        },
-        {
           "hand": "LH",
-          "lane": "LH Bass",
+          "lane": "Dist Bass",
           "notes": [
             50,
             48,
@@ -408,13 +387,13 @@
           "at": [[9.0, 37.67], [70.33, 99.0]],
           "where": "Bars 9-37 (x8), 70-98 (x8)",
           "rhythm": "Half notes, about 3 bars per pass.",
-          "id": "the-road-2",
-          "name": "C: LH Bass",
-          "instrument": "LH Bass"
+          "id": "the-road-0",
+          "name": "A: Dist Bass",
+          "instrument": "Dist Bass"
         },
         {
           "hand": "LH",
-          "lane": "LH Bass",
+          "lane": "Dist Bass",
           "notes": [
             {
               "n": 48,
@@ -425,13 +404,13 @@
           "at": [[40.33, 43.33], [45.33, 48.33], [52.67, 54.33], [57.67, 59.33]],
           "where": "Bars 40-43, 45-48, 52-54, 57-59",
           "rhythm": "Quarter notes.",
-          "id": "the-road-3",
-          "name": "D: LH Bass",
-          "instrument": "LH Bass"
+          "id": "the-road-1",
+          "name": "B: Dist Bass",
+          "instrument": "Dist Bass"
         },
         {
           "hand": "LH",
-          "lane": "LH Bass",
+          "lane": "Dist Bass",
           "notes": [
             {
               "n": 48,
@@ -463,13 +442,13 @@
           "at": [[101.67, 123.67]],
           "where": "Bars 101-123 (x2)",
           "rhythm": "Quarter notes, about 11 bars per pass.",
-          "id": "the-road-4",
-          "name": "E: LH Bass",
-          "instrument": "LH Bass"
+          "id": "the-road-2",
+          "name": "C: Dist Bass",
+          "instrument": "Dist Bass"
         },
         {
           "hand": "LH",
-          "lane": "LH Bass",
+          "lane": "Dist Bass",
           "notes": [
             {
               "n": 48,
@@ -495,63 +474,87 @@
           "at": [[123.67, 212.67]],
           "where": "Bars 123-212 (x5)",
           "rhythm": "8th notes.",
+          "id": "the-road-3",
+          "name": "D: Dist Bass",
+          "instrument": "Dist Bass"
+        },
+        {
+          "hand": "RH",
+          "lane": "Dissonance",
+          "notes": [84, 86, 84, 86, 84, 91, 84, 91],
+          "times": 4,
+          "at": [[1.0, 9.0], [19.67, 27.67], [62.33, 70.33], [81.0, 89.0]],
+          "where": "Bars 1-8, 19-27, 62-70, 81-88",
+          "rhythm": "Long notes.",
+          "id": "the-road-4",
+          "name": "E: Dissonance",
+          "instrument": "Dissonance"
+        },
+        {
+          "hand": "RH",
+          "lane": "Dissonance",
+          "notes": [92, 84, 83, 91, 87, 80, 79, 86, 80, 84, 87, 80, 84, 86],
+          "times": 2,
+          "at": [[141.67, 171.67]],
+          "where": "Bars 141-171 (x2)",
+          "rhythm": "Long notes, about 15 bars per pass.",
           "id": "the-road-5",
-          "name": "F: LH Bass",
-          "instrument": "LH Bass"
+          "name": "F: Dissonance",
+          "instrument": "Dissonance"
         }
       ],
       "roadmap": [
         {
           "bars": "1-8",
-          "rh": "A x1 (RH Dissonant)"
+          "rh": "E x1 (Dissonance)"
         },
         {
           "bars": "9-37",
-          "lh": "C x8 (LH Bass)"
+          "lh": "A x8 (Dist Bass)"
         },
         {
           "bars": "19-27",
-          "rh": "A x1 (RH Dissonant)"
+          "rh": "E x1 (Dissonance)"
         },
         {
           "bars": "40-43",
-          "lh": "D x1 (LH Bass)"
+          "lh": "B x1 (Dist Bass)"
         },
         {
           "bars": "45-48",
-          "lh": "D x1 (LH Bass)"
+          "lh": "B x1 (Dist Bass)"
         },
         {
           "bars": "52-54",
-          "lh": "D x1 (LH Bass)"
+          "lh": "B x1 (Dist Bass)"
         },
         {
           "bars": "57-59",
-          "lh": "D x1 (LH Bass)"
+          "lh": "B x1 (Dist Bass)"
         },
         {
           "bars": "62-70",
-          "rh": "A x1 (RH Dissonant)"
+          "rh": "E x1 (Dissonance)"
         },
         {
           "bars": "70-98",
-          "lh": "C x8 (LH Bass)"
+          "lh": "A x8 (Dist Bass)"
         },
         {
           "bars": "81-88",
-          "rh": "A x1 (RH Dissonant)"
+          "rh": "E x1 (Dissonance)"
         },
         {
           "bars": "101-123",
-          "lh": "E x2 (LH Bass)"
+          "lh": "C x2 (Dist Bass)"
         },
         {
           "bars": "123-212",
-          "lh": "F x5 (LH Bass)"
+          "lh": "D x5 (Dist Bass)"
         },
         {
           "bars": "141-171",
-          "rh": "B x2 (RH Dissonant)"
+          "rh": "F x2 (Dissonance)"
         },
         {
           "bars": "193",
@@ -574,14 +577,19 @@
       "status": "built",
       "instruments": [
         {
-          "slot": "RH",
-          "name": "Growler",
-          "detail": "Waka effect"
+          "slot": "LH",
+          "name": "Rhodes",
+          "detail": ""
         },
         {
-          "slot": "?",
-          "name": "Other parts",
-          "detail": "LH (up an octave), RH (down an octave), RH Bass + RH Ending (up an octave). Names to confirm"
+          "slot": "RH",
+          "name": "Growler",
+          "detail": ""
+        },
+        {
+          "slot": "RH",
+          "name": "Pulser",
+          "detail": ""
         }
       ],
       "effects": [
@@ -608,7 +616,7 @@
       "patterns": [
         {
           "hand": "LH",
-          "lane": "LH",
+          "lane": "Rhodes",
           "notes": [
             43,
             48,
@@ -634,12 +642,12 @@
           "where": "Bars 9-71 (x3)",
           "rhythm": "Long notes.",
           "id": "mothers-0",
-          "name": "A: LH",
-          "instrument": "LH"
+          "name": "A: Rhodes",
+          "instrument": "Rhodes"
         },
         {
           "hand": "RH",
-          "lane": "RH",
+          "lane": "Growler",
           "notes": [
             {
               "n": 43,
@@ -670,12 +678,12 @@
           "where": "Bars 72-135 (x8)",
           "rhythm": "Half notes, about 8 bars per pass.",
           "id": "mothers-1",
-          "name": "B: RH",
-          "instrument": "RH"
+          "name": "B: Growler",
+          "instrument": "Growler"
         },
         {
           "hand": "RH",
-          "lane": "RH Bass",
+          "lane": "Growler",
           "notes": [
             {
               "n": 60,
@@ -695,12 +703,12 @@
           "where": "Bars 136-157 (x4), 178-198 (x4), 218-281 (x12)",
           "rhythm": "8th notes, about 6 bars per pass.",
           "id": "mothers-2",
-          "name": "C: RH Bass",
-          "instrument": "RH Bass"
+          "name": "C: Growler",
+          "instrument": "Growler"
         },
         {
           "hand": "RH",
-          "lane": "RH Bass",
+          "lane": "Growler",
           "notes": [
             58,
             {
@@ -713,66 +721,66 @@
           "where": "Bars 281-299 (x16)",
           "rhythm": "Quarter notes, about 1 bar per pass.",
           "id": "mothers-3",
-          "name": "D: RH Bass",
-          "instrument": "RH Bass"
+          "name": "D: Growler",
+          "instrument": "Growler"
         },
         {
           "hand": "RH",
-          "lane": "RH Bass",
+          "lane": "Growler",
           "notes": [70, 72, 60, 72, 60, 72, 60, 72],
           "times": 12,
           "at": [[300.0, 314.0]],
           "where": "Bars 300-313 (x12)",
           "rhythm": "8th notes, about 1 bar per pass.",
           "id": "mothers-4",
-          "name": "E: RH Bass",
-          "instrument": "RH Bass"
+          "name": "E: Growler",
+          "instrument": "Growler"
         },
         {
           "hand": "RH",
-          "lane": "Other",
+          "lane": "Pulser",
           "notes": [82, 84],
           "times": 12,
           "at": [[300.0, 313.17]],
           "where": "Bars 300-313 (x12)",
           "rhythm": "8th notes, about 1 bar per pass.",
           "id": "mothers-5",
-          "name": "F: Other",
-          "instrument": "Other"
+          "name": "F: Pulser",
+          "instrument": "Pulser"
         }
       ],
       "roadmap": [
         {
           "bars": "9-71",
-          "lh": "A x3 (LH)"
+          "lh": "A x3 (Rhodes)"
         },
         {
           "bars": "72-135",
-          "rh": "B x8 (RH)"
+          "rh": "B x8 (Growler)"
         },
         {
           "bars": "136-157",
-          "rh": "C x4 (RH Bass)"
+          "rh": "C x4 (Growler)"
         },
         {
           "bars": "178-198",
-          "rh": "C x4 (RH Bass)"
+          "rh": "C x4 (Growler)"
         },
         {
           "bars": "218-281",
-          "rh": "C x12 (RH Bass)"
+          "rh": "C x12 (Growler)"
         },
         {
           "bars": "281-299",
-          "rh": "D x16 (RH Bass)"
+          "rh": "D x16 (Growler)"
         },
         {
           "bars": "300-313",
-          "rh": "E x12 (RH Bass)"
+          "rh": "E x12 (Growler)"
         },
         {
           "bars": "300-313",
-          "rh": "F x12 (Other)"
+          "rh": "F x12 (Pulser)"
         },
         {
           "bars": "300",
@@ -792,7 +800,7 @@
       "instruments": [
         {
           "slot": "LH",
-          "name": "Bass",
+          "name": "Dist Bass",
           "detail": ""
         }
       ],
@@ -825,49 +833,49 @@
       "patterns": [
         {
           "hand": "LH",
-          "lane": "LH Bass",
+          "lane": "Dist Bass",
           "notes": [49, 48],
           "times": 128,
           "at": [[1.0, 5.0], [6.5, 10.5], [12.0, 16.0], [17.5, 21.5], [26.01, 38.81], [40.5, 44.5], [46.0, 50.0], [51.5, 55.5]],
           "where": "Bars 1-4 (x16), 6-10 (x16), 12-15 (x16), 17-21 (x16), 26-38 (x16), 40-44 (x16), 46-49 (x16), 51-55 (x16)",
           "rhythm": "Quarter notes.",
           "id": "your-gift-0",
-          "name": "A: LH Bass",
-          "instrument": "LH Bass"
+          "name": "A: Dist Bass",
+          "instrument": "Dist Bass"
         }
       ],
       "roadmap": [
         {
           "bars": "1-4",
-          "lh": "A x16 (LH Bass)"
+          "lh": "A x16 (Dist Bass)"
         },
         {
           "bars": "6-10",
-          "lh": "A x16 (LH Bass)"
+          "lh": "A x16 (Dist Bass)"
         },
         {
           "bars": "12-15",
-          "lh": "A x16 (LH Bass)"
+          "lh": "A x16 (Dist Bass)"
         },
         {
           "bars": "17-21",
-          "lh": "A x16 (LH Bass)"
+          "lh": "A x16 (Dist Bass)"
         },
         {
           "bars": "26-38",
-          "lh": "A x16 (LH Bass)"
+          "lh": "A x16 (Dist Bass)"
         },
         {
           "bars": "40-44",
-          "lh": "A x16 (LH Bass)"
+          "lh": "A x16 (Dist Bass)"
         },
         {
           "bars": "46-49",
-          "lh": "A x16 (LH Bass)"
+          "lh": "A x16 (Dist Bass)"
         },
         {
           "bars": "51-55",
-          "lh": "A x16 (LH Bass)"
+          "lh": "A x16 (Dist Bass)"
         },
         {
           "bars": "148",
@@ -887,8 +895,8 @@
       "instruments": [
         {
           "slot": "RH",
-          "name": "Piano",
-          "detail": "to confirm"
+          "name": "Ghostly Piano",
+          "detail": ""
         }
       ],
       "effects": [
@@ -915,21 +923,21 @@
       "patterns": [
         {
           "hand": "RH",
-          "lane": "Piano",
+          "lane": "Ghostly Piano",
           "notes": [75, 74, 72, 75, 72, 74, 75, 77, 79, 74, 75, 72, 74, 75, 72, 79, 77, 74, 72, 67, 69, 70, 69, 65, 67, 63, 62, 67, 69, 63, 62, 63, 60, 70],
           "times": 1,
           "at": [[5.39, 50.25]],
           "where": "Bars 5-39",
           "rhythm": "Through-composed: play it as written.",
           "id": "moment-0",
-          "name": "A: Piano",
-          "instrument": "Piano"
+          "name": "A: Ghostly Piano",
+          "instrument": "Ghostly Piano"
         }
       ],
       "roadmap": [
         {
           "bars": "5-39",
-          "rh": "A x1 (Piano)"
+          "rh": "A x1 (Ghostly Piano)"
         },
         {
           "bars": "44",
@@ -948,19 +956,19 @@
       "status": "built",
       "instruments": [
         {
+          "slot": "AK",
+          "name": "06 - Dissonance",
+          "detail": "Akai keys, from 00 Transitions"
+        },
+        {
           "slot": "LH",
-          "name": "Warbler",
+          "name": "WarblerBass",
           "detail": ""
         },
         {
           "slot": "RH",
           "name": "Dissonance",
           "detail": ""
-        },
-        {
-          "slot": "AK",
-          "name": "Choir",
-          "detail": "Akai keys, from 00 - Transitions"
         }
       ],
       "effects": [
@@ -1016,55 +1024,31 @@
       "patterns": [
         {
           "hand": "AK",
-          "lane": "Akai keys (AK)",
+          "lane": "06 - Dissonance",
           "notes": [77, 80, 79, 75],
           "times": 4,
           "at": [[106.0, 114.0], [114.0, 122.0]],
           "where": "Bars 106-113 (x2), 114-121 (x2)",
           "rhythm": "Half notes, about 4 bars per pass.",
           "id": "the-adelaide-0",
-          "name": "A: Akai keys (AK)",
-          "instrument": "Akai keys (AK)"
+          "name": "A: 06 - Dissonance",
+          "instrument": "06 - Dissonance"
         },
         {
           "hand": "LH",
-          "lane": "Left Hand",
+          "lane": "WarblerBass",
           "notes": [37, 36, 39, 41, 37, 36, 39, 43, 44, 43],
           "times": 4,
           "at": [[38.0, 53.88], [106.0, 121.88]],
           "where": "Bars 38-53 (x2), 106-121 (x2)",
           "rhythm": "Half notes, about 8 bars per pass.",
           "id": "the-adelaide-1",
-          "name": "B: Left Hand",
-          "instrument": "Left Hand"
-        },
-        {
-          "hand": "RH",
-          "lane": "Right Hand Arp",
-          "notes": [77, 80, 79, 75],
-          "times": 4,
-          "at": [[54.0, 70.0]],
-          "where": "Bars 54-69 (x4)",
-          "rhythm": "Half notes, about 4 bars per pass.",
-          "id": "the-adelaide-2",
-          "name": "C: Right Hand Arp",
-          "instrument": "Right Hand Arp"
-        },
-        {
-          "hand": "RH",
-          "lane": "Right Hand Arp",
-          "notes": [85, 73],
-          "times": 4,
-          "at": [[127.0, 164.0]],
-          "where": "Bars 127-163 (x4)",
-          "rhythm": "Long notes, about 10 bars per pass.",
-          "id": "the-adelaide-3",
-          "name": "D: Right Hand Arp",
-          "instrument": "Right Hand Arp"
+          "name": "B: WarblerBass",
+          "instrument": "WarblerBass"
         },
         {
           "hand": "LH",
-          "lane": "Left Hand Bass",
+          "lane": "WarblerBass",
           "notes": [
             {
               "n": 49,
@@ -1079,13 +1063,13 @@
           "at": [[70.0, 72.0], [74.0, 76.0], [78.0, 80.0], [82.0, 84.0]],
           "where": "Bars 70-71 (x2), 74-75 (x2), 78-79 (x2), 82-83 (x2)",
           "rhythm": "8th notes, about 1 bar per pass.",
-          "id": "the-adelaide-4",
-          "name": "E: Left Hand Bass",
-          "instrument": "Left Hand Bass"
+          "id": "the-adelaide-2",
+          "name": "C: WarblerBass",
+          "instrument": "WarblerBass"
         },
         {
           "hand": "LH",
-          "lane": "Left Hand Bass",
+          "lane": "WarblerBass",
           "notes": [
             {
               "n": 51,
@@ -1096,42 +1080,25 @@
           "at": [[72.0, 72.5], [76.0, 76.5], [80.0, 80.5], [84.0, 84.5]],
           "where": "Bars 72-72, 76-76, 80-80, 84-84",
           "rhythm": "8th notes.",
-          "id": "the-adelaide-5",
-          "name": "F: Left Hand Bass",
-          "instrument": "Left Hand Bass"
+          "id": "the-adelaide-3",
+          "name": "D: WarblerBass",
+          "instrument": "WarblerBass"
         },
         {
           "hand": "LH",
-          "lane": "Left Hand Bass",
-          "notes": [
-            {
-              "n": 48,
-              "x": 4
-            }
-          ],
-          "times": 4,
-          "at": [[72.5, 73.0], [76.5, 77.0], [80.5, 81.0], [84.5, 85.0]],
-          "where": "Bars 72-72, 76-76, 80-80, 84-84",
-          "rhythm": "8th notes.",
-          "id": "the-adelaide-6",
-          "name": "G: Left Hand Bass",
-          "instrument": "Left Hand Bass"
-        },
-        {
-          "hand": "LH",
-          "lane": "Left Hand Bass",
+          "lane": "WarblerBass",
           "notes": [53, 48, 51, 48],
           "times": 8,
           "at": [[86.0, 91.38], [94.0, 95.5], [98.0, 99.5], [102.0, 103.5]],
           "where": "Bars 86-91 (x2), 94-95 (x2), 98-99 (x2), 102-103 (x2)",
           "rhythm": "8th notes, about 4 bars per pass.",
-          "id": "the-adelaide-7",
-          "name": "H: Left Hand Bass",
-          "instrument": "Left Hand Bass"
+          "id": "the-adelaide-4",
+          "name": "E: WarblerBass",
+          "instrument": "WarblerBass"
         },
         {
           "hand": "LH",
-          "lane": "Left Hand Bass",
+          "lane": "WarblerBass",
           "notes": [
             53,
             {
@@ -1146,9 +1113,33 @@
           "at": [[91.38, 93.38], [95.5, 97.5], [99.5, 101.5], [103.5, 105.5]],
           "where": "Bars 91-93 (x2), 95-97 (x2), 99-101 (x2), 103-105 (x2)",
           "rhythm": "Quarter notes, about 1 bar per pass.",
-          "id": "the-adelaide-8",
-          "name": "I: Left Hand Bass",
-          "instrument": "Left Hand Bass"
+          "id": "the-adelaide-5",
+          "name": "F: WarblerBass",
+          "instrument": "WarblerBass"
+        },
+        {
+          "hand": "RH",
+          "lane": "Dissonance",
+          "notes": [77, 80, 79, 75],
+          "times": 4,
+          "at": [[54.0, 70.0]],
+          "where": "Bars 54-69 (x4)",
+          "rhythm": "Half notes, about 4 bars per pass.",
+          "id": "the-adelaide-6",
+          "name": "G: Dissonance",
+          "instrument": "Dissonance"
+        },
+        {
+          "hand": "RH",
+          "lane": "Dissonance",
+          "notes": [85, 73],
+          "times": 4,
+          "at": [[127.0, 164.0]],
+          "where": "Bars 127-163 (x4)",
+          "rhythm": "Long notes, about 10 bars per pass.",
+          "id": "the-adelaide-7",
+          "name": "H: Dissonance",
+          "instrument": "Dissonance"
         }
       ],
       "roadmap": [
@@ -1158,99 +1149,83 @@
         },
         {
           "bars": "38-53",
-          "lh": "B x2 (Left Hand)"
+          "lh": "B x2 (WarblerBass)"
         },
         {
           "bars": "54-69",
-          "rh": "C x4 (Right Hand Arp)"
+          "rh": "G x4 (Dissonance)"
         },
         {
           "bars": "70-71",
-          "lh": "E x2 (Left Hand Bass)"
+          "lh": "C x2 (WarblerBass)"
         },
         {
           "bars": "72-72",
-          "lh": "F x1 (Left Hand Bass)"
-        },
-        {
-          "bars": "72-72",
-          "lh": "G x1 (Left Hand Bass)"
+          "lh": "D x1 (WarblerBass)"
         },
         {
           "bars": "74-75",
-          "lh": "E x2 (Left Hand Bass)"
+          "lh": "C x2 (WarblerBass)"
         },
         {
           "bars": "76-76",
-          "lh": "F x1 (Left Hand Bass)"
-        },
-        {
-          "bars": "76-76",
-          "lh": "G x1 (Left Hand Bass)"
+          "lh": "D x1 (WarblerBass)"
         },
         {
           "bars": "78-79",
-          "lh": "E x2 (Left Hand Bass)"
+          "lh": "C x2 (WarblerBass)"
         },
         {
           "bars": "80-80",
-          "lh": "F x1 (Left Hand Bass)"
-        },
-        {
-          "bars": "80-80",
-          "lh": "G x1 (Left Hand Bass)"
+          "lh": "D x1 (WarblerBass)"
         },
         {
           "bars": "82-83",
-          "lh": "E x2 (Left Hand Bass)"
+          "lh": "C x2 (WarblerBass)"
         },
         {
           "bars": "84-84",
-          "lh": "F x1 (Left Hand Bass)"
-        },
-        {
-          "bars": "84-84",
-          "lh": "G x1 (Left Hand Bass)"
+          "lh": "D x1 (WarblerBass)"
         },
         {
           "bars": "86-91",
-          "lh": "H x2 (Left Hand Bass)"
+          "lh": "E x2 (WarblerBass)"
         },
         {
           "bars": "91-93",
-          "lh": "I x2 (Left Hand Bass)"
+          "lh": "F x2 (WarblerBass)"
         },
         {
           "bars": "94-95",
-          "lh": "H x2 (Left Hand Bass)"
+          "lh": "E x2 (WarblerBass)"
         },
         {
           "bars": "95-97",
-          "lh": "I x2 (Left Hand Bass)"
+          "lh": "F x2 (WarblerBass)"
         },
         {
           "bars": "98-99",
-          "lh": "H x2 (Left Hand Bass)"
+          "lh": "E x2 (WarblerBass)"
         },
         {
           "bars": "99-101",
-          "lh": "I x2 (Left Hand Bass)"
+          "lh": "F x2 (WarblerBass)"
         },
         {
           "bars": "102-103",
-          "lh": "H x2 (Left Hand Bass)"
+          "lh": "E x2 (WarblerBass)"
         },
         {
           "bars": "103-105",
-          "lh": "I x2 (Left Hand Bass)"
+          "lh": "F x2 (WarblerBass)"
         },
         {
           "bars": "106-113",
-          "ak": "A x2 (Akai keys (AK))"
+          "ak": "A x2 (06 - Dissonance)"
         },
         {
           "bars": "106-121",
-          "lh": "B x2 (Left Hand)"
+          "lh": "B x2 (WarblerBass)"
         },
         {
           "bars": "114",
@@ -1258,11 +1233,11 @@
         },
         {
           "bars": "114-121",
-          "ak": "A x2 (Akai keys (AK))"
+          "ak": "A x2 (06 - Dissonance)"
         },
         {
           "bars": "127-163",
-          "rh": "D x4 (Right Hand Arp)"
+          "rh": "H x4 (Dissonance)"
         },
         {
           "bars": "134",
@@ -1282,18 +1257,28 @@
       "inProgress": true,
       "instruments": [
         {
+          "slot": "AK",
+          "name": "07 - Feedback",
+          "detail": "Akai keys, from 00 Transitions"
+        },
+        {
           "slot": "LH",
           "name": "Whiner",
           "detail": ""
         },
         {
-          "slot": "AK",
-          "name": "Feedback",
-          "detail": "Akai keys"
+          "slot": "RH",
+          "name": "Piano Strings",
+          "detail": ""
         },
         {
           "slot": "RH",
-          "name": "Piano",
+          "name": "Guitar Pad",
+          "detail": ""
+        },
+        {
+          "slot": "LH",
+          "name": "Bass",
           "detail": ""
         }
       ],
@@ -1310,172 +1295,69 @@
       "events": [],
       "patterns": [
         {
+          "hand": "AK",
+          "lane": "07 - Feedback",
+          "notes": [48, 55, 48, 51, 53],
+          "times": 7,
+          "at": [[119.46, 154.46]],
+          "where": "Bars 119-154 (x7)",
+          "rhythm": "Long notes, about 5 bars per pass.",
+          "id": "untitled-0",
+          "name": "A: 07 - Feedback",
+          "instrument": "07 - Feedback"
+        },
+        {
           "hand": "LH",
-          "lane": "Bass Alt",
+          "lane": "Whiner",
           "notes": [48, 55, 51, 53],
           "times": 4,
           "at": [[1.0, 24.99]],
           "where": "Bars 1-24 (x4)",
           "rhythm": "Long notes, about 6 bars per pass.",
-          "id": "untitled-0",
-          "name": "A: Bass Alt",
-          "instrument": "Bass Alt"
-        },
-        {
-          "hand": "RH",
-          "lane": "Guitar Pad",
-          "notes": [48, 55, 53],
-          "times": 4,
-          "at": [[25.0, 47.99]],
-          "where": "Bars 25-47 (x4)",
-          "rhythm": "Long notes, about 6 bars per pass.",
           "id": "untitled-1",
-          "name": "B: Guitar Pad",
-          "instrument": "Guitar Pad"
+          "name": "B: Whiner",
+          "instrument": "Whiner"
         },
         {
           "hand": "RH",
-          "lane": "Guitar Pad",
+          "lane": "Piano Strings",
           "notes": [
-            48,
-            55,
-            48,
-            {
-              "n": 51,
-              "x": 5
-            },
-            {
-              "n": 53,
-              "x": 5
-            }
-          ],
-          "times": 11,
-          "at": [[93.0, 139.46], [237.0, 252.0]],
-          "where": "Bars 93-139 (x8), 237-251 (x3)",
-          "rhythm": "Quarter notes, about 5 bars per pass.",
-          "id": "untitled-2",
-          "name": "C: Guitar Pad",
-          "instrument": "Guitar Pad"
-        },
-        {
-          "hand": "RH",
-          "lane": "Guitar Pad",
-          "notes": [48, 55, 48, 51],
-          "times": 2,
-          "at": [[139.46, 143.46], [229.0, 237.0]],
-          "where": "Bars 139-143, 229-236",
-          "rhythm": "Long notes.",
-          "id": "untitled-3",
-          "name": "D: Guitar Pad",
-          "instrument": "Guitar Pad"
-        },
-        {
-          "hand": "LH",
-          "lane": "Bass",
-          "notes": [
-            48,
-            55,
-            48,
-            {
-              "n": 51,
-              "x": 5
-            },
-            {
-              "n": 53,
-              "x": 5
-            }
-          ],
-          "times": 4,
-          "at": [[49.0, 69.0]],
-          "where": "Bars 49-68 (x4)",
-          "rhythm": "8th notes, about 5 bars per pass.",
-          "id": "untitled-4",
-          "name": "E: Bass",
-          "instrument": "Bass"
-        },
-        {
-          "hand": "LH",
-          "lane": "Bass",
-          "notes": [
-            {
-              "n": 48,
-              "x": 3
-            },
-            {
-              "n": 55,
-              "x": 3
-            },
-            56,
-            51,
-            53
-          ],
-          "times": 8,
-          "at": [[69.0, 93.0], [253.0, 277.0]],
-          "where": "Bars 69-92 (x4), 253-276 (x4)",
-          "rhythm": "Half notes, about 6 bars per pass.",
-          "id": "untitled-5",
-          "name": "F: Bass",
-          "instrument": "Bass"
-        },
-        {
-          "hand": "LH",
-          "lane": "Bass",
-          "notes": [
-            {
-              "n": 48,
-              "x": 65
-            }
-          ],
-          "times": 1,
-          "at": [[277.0, 315.08]],
-          "where": "Bars 277-315",
-          "rhythm": "8th notes.",
-          "id": "untitled-6",
-          "name": "G: Bass",
-          "instrument": "Bass"
-        },
-        {
-          "hand": "RH",
-          "lane": "RH Piano",
-          "notes": [53, 48, 55, 48, 51],
-          "times": 2,
-          "at": [[143.46, 153.46]],
-          "where": "Bars 143-153 (x2)",
-          "rhythm": "Long notes, about 5 bars per pass.",
-          "id": "untitled-7",
-          "name": "H: RH Piano",
-          "instrument": "RH Piano"
-        },
-        {
-          "hand": "RH",
-          "lane": "RH Piano",
-          "notes": [
-            {
-              "n": 48,
-              "x": 2
-            },
-            51,
             {
               "n": 50,
               "x": 2
             },
+            46,
             53,
+            41,
             58,
+            43,
             55,
+            39,
+            46,
             53,
-            55
+            41,
+            48,
+            55,
+            {
+              "n": 48,
+              "x": 2
+            },
+            {
+              "n": 51,
+              "x": 2
+            }
           ],
-          "times": 3,
-          "at": [[172.99, 197.0]],
-          "where": "Bars 172-196 (x3)",
+          "times": 2,
+          "at": [[174.99, 190.82]],
+          "where": "Bars 174-190 (x2)",
           "rhythm": "Long notes, about 8 bars per pass.",
-          "id": "untitled-8",
-          "name": "I: RH Piano",
-          "instrument": "RH Piano"
+          "id": "untitled-2",
+          "name": "C: Piano Strings",
+          "instrument": "Piano Strings"
         },
         {
           "hand": "RH",
-          "lane": "RH Piano",
+          "lane": "Piano Strings",
           "notes": [
             {
               "n": 48,
@@ -1510,79 +1392,152 @@
           "at": [[196.9, 227.9]],
           "where": "Bars 196-227 (x4)",
           "rhythm": "16th notes, about 7 bars per pass.",
-          "id": "untitled-9",
-          "name": "J: RH Piano",
-          "instrument": "RH Piano"
+          "id": "untitled-3",
+          "name": "D: Piano Strings",
+          "instrument": "Piano Strings"
+        },
+        {
+          "hand": "RH",
+          "lane": "Guitar Pad",
+          "notes": [55, 53, 48],
+          "times": 4,
+          "at": [[27.0, 94.0]],
+          "where": "Bars 27-93 (x4)",
+          "rhythm": "Long notes, about 6 bars per pass.",
+          "id": "untitled-4",
+          "name": "E: Guitar Pad",
+          "instrument": "Guitar Pad"
+        },
+        {
+          "hand": "RH",
+          "lane": "Guitar Pad",
+          "notes": [
+            55,
+            48,
+            {
+              "n": 51,
+              "x": 5
+            },
+            {
+              "n": 53,
+              "x": 5
+            },
+            48
+          ],
+          "times": 7,
+          "at": [[94.0, 249.0]],
+          "where": "Bars 94-248 (x7)",
+          "rhythm": "8th notes, about 5 bars per pass.",
+          "id": "untitled-5",
+          "name": "F: Guitar Pad",
+          "instrument": "Guitar Pad"
         },
         {
           "hand": "LH",
-          "lane": "LH Piano",
-          "notes": [51, 46, 41, 43, 39, 46, 41, 48],
-          "times": 2,
-          "at": [[172.99, 188.99]],
-          "where": "Bars 172-188 (x2)",
-          "rhythm": "Long notes, about 8 bars per pass.",
-          "id": "untitled-10",
-          "name": "K: LH Piano",
-          "instrument": "LH Piano"
+          "lane": "Bass",
+          "notes": [
+            48,
+            55,
+            48,
+            {
+              "n": 51,
+              "x": 5
+            },
+            {
+              "n": 53,
+              "x": 5
+            }
+          ],
+          "times": 4,
+          "at": [[49.0, 69.0]],
+          "where": "Bars 49-68 (x4)",
+          "rhythm": "8th notes, about 5 bars per pass.",
+          "id": "untitled-6",
+          "name": "G: Bass",
+          "instrument": "Bass"
+        },
+        {
+          "hand": "LH",
+          "lane": "Bass",
+          "notes": [
+            {
+              "n": 48,
+              "x": 3
+            },
+            {
+              "n": 55,
+              "x": 3
+            },
+            56,
+            51,
+            53
+          ],
+          "times": 8,
+          "at": [[69.0, 93.0], [253.0, 277.0]],
+          "where": "Bars 69-92 (x4), 253-276 (x4)",
+          "rhythm": "Half notes, about 6 bars per pass.",
+          "id": "untitled-7",
+          "name": "H: Bass",
+          "instrument": "Bass"
+        },
+        {
+          "hand": "LH",
+          "lane": "Bass",
+          "notes": [
+            {
+              "n": 48,
+              "x": 65
+            }
+          ],
+          "times": 1,
+          "at": [[277.0, 315.08]],
+          "where": "Bars 277-315",
+          "rhythm": "8th notes.",
+          "id": "untitled-8",
+          "name": "I: Bass",
+          "instrument": "Bass"
         }
       ],
       "roadmap": [
         {
           "bars": "1-24",
-          "lh": "A x4 (Bass Alt)"
+          "lh": "B x4 (Whiner)"
         },
         {
-          "bars": "25-47",
-          "rh": "B x4 (Guitar Pad)"
+          "bars": "27-93",
+          "rh": "E x4 (Guitar Pad)"
         },
         {
           "bars": "49-68",
-          "lh": "E x4 (Bass)"
+          "lh": "G x4 (Bass)"
         },
         {
           "bars": "69-92",
-          "lh": "F x4 (Bass)"
+          "lh": "H x4 (Bass)"
         },
         {
-          "bars": "93-139",
-          "rh": "C x8 (Guitar Pad)"
+          "bars": "94-248",
+          "rh": "F x7 (Guitar Pad)"
         },
         {
-          "bars": "139-143",
-          "rh": "D x1 (Guitar Pad)"
+          "bars": "119-154",
+          "ak": "A x7 (07 - Feedback)"
         },
         {
-          "bars": "143-153",
-          "rh": "H x2 (RH Piano)"
-        },
-        {
-          "bars": "172-196",
-          "rh": "I x3 (RH Piano)"
-        },
-        {
-          "bars": "172-188",
-          "lh": "K x2 (LH Piano)"
+          "bars": "174-190",
+          "rh": "C x2 (Piano Strings)"
         },
         {
           "bars": "196-227",
-          "rh": "J x4 (RH Piano)"
-        },
-        {
-          "bars": "229-236",
-          "rh": "D x1 (Guitar Pad)"
-        },
-        {
-          "bars": "237-251",
-          "rh": "C x3 (Guitar Pad)"
+          "rh": "D x4 (Piano Strings)"
         },
         {
           "bars": "253-276",
-          "lh": "F x4 (Bass)"
+          "lh": "H x4 (Bass)"
         },
         {
           "bars": "277-315",
-          "lh": "G x1 (Bass)"
+          "lh": "I x1 (Bass)"
         }
       ]
     }

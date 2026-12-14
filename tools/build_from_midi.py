@@ -18,16 +18,36 @@ import mido
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # Song config: live track, recording part-name prefix, recording song window (beats), beats per bar.
+# Live Rig note lanes per song. Reason's MIDI export merges every note lane into one track,
+# so each lane is rebuilt from the Recording Rig part its notes match.
+#   lanes: (lane name, hand, recording parts or None for any, (from bar, to bar) or None)
+#   first matching rule wins; notes that match no part go to `fallback`.
+#   ak: name of this song's lane on the 00 Transitions track (played on the Akai keys)
 SONGS = [
-    dict(id='salome',       live='#1 (3) Salome',       rec='Coty Song 3',  win=(1700, 2792), bpb=3,
-         names={'LH': 'Gritty Warbler (LH)', 'RH': 'Dissonant Warbler (RH)', 'Intro/Outro': 'Heart Organ (AK)'}),
-    dict(id='the-road',     live='#2 (5) The Road',     rec='Coty Song 5 ', win=(3782, 4547), bpb=3),
-    dict(id='mothers',      live='#3 (4) Mothers',      rec='Coty Song 4',  win=(2792, 3782), bpb=3),
-    dict(id='your-gift',    live='#4 (1) Your Gift',    rec='Coty Song 1',  win=(0, 768),     bpb=4),
-    dict(id='moment',       live='#5 (5.2) Moment',     rec='5.2',          win=(4547, 4751), bpb=4),
-    dict(id='the-adelaide', live='#6 (2) The Adelaide', rec='Coty Song 2',  win=(768, 1700),  bpb=4),
-    dict(id='untitled',     live='#7 (6) Untitled',     rec='Coty Song 6',  win=(4751, 5702), bpb=3),
+    dict(id='salome', live='#1 (3) Salome', rec='Coty Song 3', win=(1700, 2792), bpb=3, ak='01 - Organ',
+         lanes=[('Warbler', 'LH', ['LH'], None), ('Dissonance', 'RH', ['RH'], None)], fallback='Warbler'),
+    dict(id='the-road', live='#2 (5) The Road', rec='Coty Song 5 ', win=(3782, 4547), bpb=3,
+         lanes=[('Dist Bass', 'LH', ['LH Bass', 'RH Glitch'], None), ('Dissonance', 'RH', ['RH Dissonant'], None)],
+         fallback='Dissonance'),
+    dict(id='mothers', live='#3 (4) Mothers', rec='Coty Song 4', win=(2792, 3782), bpb=3,
+         lanes=[('Rhodes', 'LH', ['LH', 'AK Intro'], None), ('Growler', 'RH', ['RH', 'RH Bass'], None),
+                ('Pulser', 'RH', ['RH Ending'], None)], fallback='Pulser'),
+    dict(id='your-gift', live='#4 (1) Your Gift', rec='Coty Song 1', win=(0, 768), bpb=4,
+         lanes=[('Dist Bass', 'LH', None, None)], fallback='Dist Bass'),
+    dict(id='moment', live='#5 (5.2) Moment', rec='5.2', win=(4547, 4751), bpb=4,
+         lanes=[('Ghostly Piano', 'RH', None, None)], fallback='Ghostly Piano'),
+    dict(id='the-adelaide', live='#6 (2) The Adelaide', rec='Coty Song 2', win=(768, 1700), bpb=4, ak='06 - Dissonance',
+         lanes=[('WarblerBass', 'LH', ['Left Hand', 'Left Hand Bass'], None),
+                ('Dissonance', 'RH', ['Right Hand Arp', 'Right Hand'], None)], fallback='WarblerBass'),
+    dict(id='untitled', live='#7 (6) Untitled', rec='Coty Song 6', win=(4751, 5702), bpb=3, ak='07 - Feedback',
+         pads_are_keys=True,   # Feedback sits on notes 48-55 until it is transposed
+         lanes=[('Whiner', 'LH', None, (0, 25)),
+                ('Piano Strings', 'RH', ['LH Piano', 'RH Piano'], None),
+                ('Piano Strings', 'RH', ['Bass Alt'], (196, 230)),   # Whiner layers on via a Combinator switch
+                ('Guitar Pad', 'RH', ['Guitar Pad'], None),
+                ('Bass', 'LH', ['Bass', 'Bass Alt'], None)], fallback='Bass'),
 ]
+DIALOGUE_NOTES = {48, 54}          # Akai pads 1 and 7
 PAD_NOTES = range(48, 56)          # Akai bank A sample pads on the Transitions track
 LANE_COLORS = ['#a4c64a', '#1fb8a2', '#ce93d8', '#4fc3f7', '#ff8a65', '#fff176']
 AK_COLOR, PAD_COLOR = '#f7941d', '#ffd54f'
@@ -228,29 +248,47 @@ def main(live_path, rec_path):
                      for k, v in REC.items() if cfg['rec'] in k and 'Guide' not in k}
         rec_parts = {k: v for k, v in rec_parts.items() if v}
         labels = assign_parts(live, rec_parts, 0)
-        names = cfg.get('names', {})
-
         lanes = collections.OrderedDict()
-        # Akai keys (Transitions, non-pad notes) first
+        win = lambda x: (t0 - 4 if idx else -1) <= x < t1 - 4
+        pads_keys = cfg.get('pads_are_keys')
         ak = [[round(x - t0, 2), round(d, 2), n] for x, d, n in trans
-              if (t0 - 4 if idx else -1) <= x < t1 - 4 and n not in PAD_NOTES]
+              if win(x) and (pads_keys or n not in PAD_NOTES)]
         if ak:
-            lanes['ak'] = dict(lane='ak', label=names.get('Intro/Outro', 'Akai keys (AK)'), color=AK_COLOR, notes=ak)
-        ci = 0
+            lanes['ak'] = dict(lane='ak', label=cfg.get('ak', 'Akai keys'), hand='AK', color=AK_COLOR, notes=ak)
+        hands = {}
+        for name, hand, _, _ in cfg['lanes']:
+            if name not in lanes:
+                lanes[name] = dict(lane='part', label=name, hand=hand, color=LANE_COLORS[len(lanes) - (1 if ak else 0)], notes=[])
         for (b0, d, n), lab in zip(live, labels):
-            pl = part_label(lab, cfg['rec']) if lab else 'Other'
-            pl = names.get(pl, pl)
-            if pl not in lanes:
-                lanes[pl] = dict(lane='part', label=pl, color=LANE_COLORS[ci % len(LANE_COLORS)], notes=[]); ci += 1
-            lanes[pl]['notes'].append([round(b0, 2), round(d, 2), n])
-        # sample pad hits (Transitions notes 48-55) that start inside this song
-        hits = [[round(x - t0, 2), round(d, 2), n] for x, d, n in trans if t0 - 4 <= x < t1 - 4 and n in PAD_NOTES]
-        if hits:
-            lanes['pads'] = dict(lane='pad', label='Akai sample pads', color=PAD_COLOR, notes=hits)
+            part = part_label(lab, cfg['rec']) if lab else None
+            bar = b0 / bpb + 1
+            dest = cfg['fallback']
+            if part:
+                for name, hand, parts, bars in cfg['lanes']:
+                    if (parts is None or part in parts) and (bars is None or bars[0] <= bar < bars[1]):
+                        dest = name; break
+            elif cfg['lanes'][0][3]:      # bar-only rules still apply to unmatched notes
+                for name, hand, parts, bars in cfg['lanes']:
+                    if parts is None and bars and bars[0] <= bar < bars[1]:
+                        dest = name; break
+            lanes[dest]['notes'].append([round(b0, 2), round(d, 2), n])
+        for k in [k for k, l in lanes.items() if not l['notes']]:
+            del lanes[k]
+        # sample pad hits on the Transitions track, split like the note lanes
+        hits = [] if pads_keys else [[round(x - t0, 2), round(d, 2), n] for x, d, n in trans
+                                     if t0 - 4 <= x < t1 - 4 and n in PAD_NOTES]
+        for lname, sel in (('Samples', lambda n: n not in DIALOGUE_NOTES), ('Dialogue', lambda n: n in DIALOGUE_NOTES)):
+            sub = [h for h in hits if sel(h[2])]
+            if sub:
+                lanes['pad-' + lname] = dict(lane='pad', label=lname, hand='', color=PAD_COLOR if lname == 'Samples' else '#ffab40', notes=sub)
+        s['instruments'] = [dict(slot=l['hand'], name=l['label'],
+                                 detail=(cfg.get('details', {}).get(l['label']) or
+                                         ('Akai keys, from 00 Transitions' if l['lane'] == 'ak' else '')))
+                            for l in lanes.values() if l['lane'] != 'pad']
 
         end_beat = max(x[0] + x[1] for l in lanes.values() for x in l['notes'] if l['lane'] != 'pad')
         tl = dict(song=sid, beatsPerBar=bpb, bars=int(end_beat // bpb) + 2,
-                  lanes=[dict(lane=l['lane'], label=l['label'], color=l['color'],
+                  lanes=[dict(lane=l['lane'], label=l['label'], hand=l['hand'], color=l['color'],
                               notes=sorted(l['notes'])) for l in lanes.values()])
         (ROOT / 'timelines').mkdir(exist_ok=True)
         txt = json.dumps(tl, separators=(',', ':')).replace('{"lane"', '\n{"lane"')
@@ -280,9 +318,7 @@ def main(live_path, rec_path):
             pats, letter = [], 0
             for l in tl['lanes']:
                 if l['lane'] == 'pad' or len(l['notes']) < 6: continue
-                lab = l['label']
-                hand = ('AK' if l['lane'] == 'ak' else 'RH' if ('RH' in lab or 'Right' in lab) else
-                        'LH' if any(w in lab for w in ('LH', 'Left', 'Bass')) else 'RH')
+                hand = l['hand']
                 found = detect_patterns(l['notes'], bpb, hand, l['label'])
                 if not found and len(l['notes']) <= 48:      # short, through-composed part: show it whole
                     ns = l['notes']; b0 = int(ns[0][0] // bpb) + 1; b1 = int(ns[-1][0] // bpb) + 1

@@ -155,7 +155,9 @@ function patternPass(p, s) {
   if (!lane) return null;
   const count = p.notes.reduce((t, x) => t + (typeof x === 'number' ? 1 : x.x), 0);
   const startBeat = (p.at[0][0] - 1) * tl.beatsPerBar - 0.01;
-  const i0 = lane.notes.findIndex(x => x[0] >= startBeat);
+  const first = typeof p.notes[0] === 'number' ? p.notes[0] : p.notes[0].n;
+  let i0 = lane.notes.findIndex(x => x[0] >= startBeat && x[2] === first);
+  if (i0 < 0 || lane.notes[i0][0] > startBeat + 2 * tl.beatsPerBar) i0 = lane.notes.findIndex(x => x[0] >= startBeat);
   if (i0 < 0) return null;
   const notes = p.chord ? lane.notes.filter(x => Math.abs(x[0] - lane.notes[i0][0]) < 0.3) : lane.notes.slice(i0, i0 + count);
   const t0 = notes[0][0];
